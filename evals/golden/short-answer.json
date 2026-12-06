@@ -1,0 +1,17 @@
+{
+  "id": "short-answer",
+  "description": "Brief candidate answer should receive lower score while citing evidence",
+  "config": {
+    "role": "Frontend Engineer",
+    "level": "junior",
+    "stack": ["React", "HTML"],
+    "questionCount": 2
+  },
+  "answerCase": {
+    "question": "Why are semantic HTML landmarks important for accessibility?",
+    "answer": "They help screen readers navigate.",
+    "expectedScoreMin": 1,
+    "expectedScoreMax": 3,
+    "expectCitedFromAnswer": true
+  }
+}

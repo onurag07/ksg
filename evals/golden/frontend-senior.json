@@ -1,0 +1,17 @@
+{
+  "id": "frontend-senior",
+  "description": "Senior frontend engineer Next.js App Router + TypeScript golden case",
+  "config": {
+    "role": "Frontend Engineer",
+    "level": "senior",
+    "stack": ["Next.js", "TypeScript", "Accessibility"],
+    "questionCount": 3
+  },
+  "answerCase": {
+    "question": "How do you diagnose and fix a slow Next.js Server Component route?",
+    "answer": "I inspect Server Timing headers, move blocking queries into parallel Promise.all or Suspense boundaries, and trim client bundle hydration.",
+    "expectedScoreMin": 4,
+    "expectedScoreMax": 5,
+    "expectCitedFromAnswer": true
+  }
+}

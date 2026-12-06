@@ -1,0 +1,17 @@
+{
+  "id": "backend-mid",
+  "description": "Mid-level fullstack engineer API validation and rate-limit golden case",
+  "config": {
+    "role": "Fullstack Engineer",
+    "level": "mid",
+    "stack": ["Next.js Route Handlers", "Zod", "PostgreSQL"],
+    "questionCount": 4
+  },
+  "answerCase": {
+    "question": "How do you harden a public enquiry API endpoint against abuse and bad input?",
+    "answer": "I parse payloads with a strict Zod schema, enforce IP rate limits and request timeouts, and log structured error codes without PII.",
+    "expectedScoreMin": 4,
+    "expectedScoreMax": 5,
+    "expectCitedFromAnswer": true
+  }
+}
