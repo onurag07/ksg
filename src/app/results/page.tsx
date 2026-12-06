@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { ResultsFilterClient } from "@/components/ksg/CentersHubFilterClient";
 import { Breadcrumbs, ButtonLink, SectionHeader, StatGrid } from "@/components/ui/Primitives";
-import { getFeaturedToppers } from "@/lib/ksg/queries";
+import { SEED_TOPPERS } from "@/lib/data/seed/results";
 
 export const metadata: Metadata = {
   title: "UPSC Civil Services Results & Toppers",
@@ -32,8 +33,6 @@ const RESULTS_STATS = [
 ];
 
 export default function ResultsPage() {
-  const toppers = getFeaturedToppers();
-
   return (
     <>
       <section className="section" style={{ background: "var(--color-surface)" }}>
@@ -61,89 +60,7 @@ export default function ResultsPage() {
             subtitle="Inspect the optional subjects, KSG training tracks, and preparation reflections of our top UPSC Civil Services rankers."
           />
 
-          <div className="grid-2">
-            {toppers.map((topper) => {
-              const isTopRank = topper.rank === 1;
-              return (
-                <article
-                  key={topper.id}
-                  className="card"
-                  style={{
-                    borderColor: isTopRank
-                      ? "var(--color-primary)"
-                      : "var(--color-outline-variant)",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      flexWrap: "wrap",
-                      gap: "20px",
-                      alignItems: "flex-start",
-                    }}
-                  >
-                    <div
-                      className="stack-sm"
-                      style={{
-                        flex: "1 1 170px",
-                        minWidth: 0,
-                      }}
-                    >
-                      <div className="row-wrap" style={{ gap: 8 }}>
-                        <span className="badge badge-accent tabular-nums">
-                          AIR {topper.rank}
-                        </span>
-                        <span className="badge tabular-nums">CSE {topper.year}</span>
-                      </div>
-                      <h3 style={{ fontSize: "1.25rem", paddingTop: 4 }}>{topper.name}</h3>
-                      <span className="mono-meta">{topper.attemptNote}</span>
-                    </div>
-
-                    <div
-                      className="stack-sm"
-                      style={{
-                        flex: "1.4 1 220px",
-                        minWidth: 0,
-                      }}
-                    >
-                      <blockquote
-                        style={{
-                          margin: 0,
-                          paddingLeft: 14,
-                          borderLeft: "2px solid var(--color-primary)",
-                        }}
-                      >
-                        <p style={{ fontSize: "0.95rem", color: "var(--color-ink)" }}>
-                          &ldquo;{topper.quote}&rdquo;
-                        </p>
-                      </blockquote>
-                    </div>
-                  </div>
-
-                  <div
-                    style={{
-                      borderTop: "1px solid var(--color-outline-variant)",
-                      paddingTop: 14,
-                      display: "flex",
-                      flexWrap: "wrap",
-                      justifyContent: "space-between",
-                      gap: 10,
-                    }}
-                  >
-                    <div className="stack-sm" style={{ gap: 2 }}>
-                      <span className="mono-meta">KSG PROGRAM</span>
-                      <strong style={{ fontSize: "0.875rem" }}>{topper.program}</strong>
-                    </div>
-                    <div className="stack-sm" style={{ gap: 2 }}>
-                      <span className="mono-meta">OPTIONAL SUBJECT</span>
-                      <strong style={{ fontSize: "0.875rem" }}>{topper.optionalSubject}</strong>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <ResultsFilterClient toppers={SEED_TOPPERS} />
         </div>
       </section>
 
