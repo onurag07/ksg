@@ -77,72 +77,72 @@ export function EditorialPageView({
         <div className="container">
           <Breadcrumbs items={breadcrumbs} />
 
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "32px",
-              alignItems: "stretch",
-            }}
-          >
+          <div className="editorial-surface-frame">
             <div
-              className="stack-md"
-              style={{ flex: "1.35 1 320px", minWidth: 0, justifyContent: "space-between" }}
-            >
-              <div className="stack-md">
-                <div className="row-wrap" style={{ gap: 10 }}>
-                  <p className="eyebrow" style={{ margin: 0 }}>
-                    {data.eyebrow}
-                  </p>
-                  <span className="badge badge-accent">{data.badge}</span>
-                </div>
-
-                <h1>{data.title}</h1>
-                <p className="muted-copy" style={{ fontSize: "1.0625rem", maxWidth: "62ch" }}>
-                  {data.subtitle}
-                </p>
-              </div>
-
-              <div className="row-wrap" style={{ paddingTop: 8 }}>
-                {isExternalHref(data.heroCtaHref) ? (
-                  <ActionLink
-                    href={data.heroCtaHref}
-                    label={data.heroCtaLabel}
-                    className="btn btn-primary"
-                  />
-                ) : (
-                  <ButtonLink href={data.heroCtaHref} variant="primary">
-                    {data.heroCtaLabel}
-                  </ButtonLink>
-                )}
-
-                {data.secondaryCtaLabel &&
-                  data.secondaryCtaHref &&
-                  (isExternalHref(data.secondaryCtaHref) ? (
-                    <ActionLink
-                      href={data.secondaryCtaHref}
-                      label={data.secondaryCtaLabel}
-                      className="btn btn-secondary"
-                    />
-                  ) : (
-                    <ButtonLink href={data.secondaryCtaHref} variant="secondary">
-                      {data.secondaryCtaLabel}
-                    </ButtonLink>
-                  ))}
-              </div>
-            </div>
-
-            <aside
-              aria-label={`${data.title} overview`}
-              className="card"
               style={{
-                flex: "1 1 280px",
-                minWidth: 0,
-                background: "var(--color-surface-low)",
-                justifyContent: "space-between",
-                gap: 16,
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "32px",
+                alignItems: "stretch",
               }}
             >
+              <div
+                className="stack-md"
+                style={{ flex: "1.35 1 320px", minWidth: 0, justifyContent: "space-between" }}
+              >
+                <div className="stack-md">
+                  <div className="editorial-kicker-bar">
+                    <p className="eyebrow" style={{ margin: 0 }}>
+                      {data.eyebrow}
+                    </p>
+                    <span className="badge badge-accent">{data.badge}</span>
+                  </div>
+
+                  <h1 className="hero-title">{data.title}</h1>
+                  <p className="muted-copy" style={{ fontSize: "1.0625rem", maxWidth: "62ch" }}>
+                    {data.subtitle}
+                  </p>
+                </div>
+
+                <div className="row-wrap" style={{ paddingTop: 8 }}>
+                  {isExternalHref(data.heroCtaHref) ? (
+                    <ActionLink
+                      href={data.heroCtaHref}
+                      label={data.heroCtaLabel}
+                      className="btn btn-primary"
+                    />
+                  ) : (
+                    <ButtonLink href={data.heroCtaHref} variant="primary">
+                      {data.heroCtaLabel}
+                    </ButtonLink>
+                  )}
+
+                  {data.secondaryCtaLabel &&
+                    data.secondaryCtaHref &&
+                    (isExternalHref(data.secondaryCtaHref) ? (
+                      <ActionLink
+                        href={data.secondaryCtaHref}
+                        label={data.secondaryCtaLabel}
+                        className="btn btn-secondary"
+                      />
+                    ) : (
+                      <ButtonLink href={data.secondaryCtaHref} variant="secondary">
+                        {data.secondaryCtaLabel}
+                      </ButtonLink>
+                    ))}
+                </div>
+              </div>
+
+              <aside
+                aria-label={`${data.title} overview`}
+                className="card editorial-aside-card"
+                style={{
+                  flex: "1 1 280px",
+                  minWidth: 0,
+                  justifyContent: "space-between",
+                  gap: 16,
+                }}
+              >
               <div className="stack-md">
                 {data.imageSrc &&
                   (data.imageFrame === "portrait" ? (
@@ -244,7 +244,8 @@ export function EditorialPageView({
                   )}
                 </div>
               )}
-            </aside>
+              </aside>
+            </div>
           </div>
         </div>
       </section>

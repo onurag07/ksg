@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AccordionGroup, type AccordionItemData } from "@/components/ui/AccordionGroup";
+import { FeatureShowcaseTabs, type FeatureShowcaseTab } from "@/components/ui/FeatureShowcaseTabs";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
 import { Breadcrumbs, ButtonLink, SectionHeader, StatGrid } from "@/components/ui/Primitives";
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
@@ -86,6 +87,77 @@ const TEST_SERIES_FAQS: Array<AccordionItemData & { defaultOpen?: boolean }> = [
     id: "faq-rolling-intake",
     title: "When can I join AWSDP+ Daily Answer Writing?",
     body: "AWSDP+ follows a rolling Monday intake schedule throughout the academic year, allowing aspirants to start immediately after Prelims or alongside General Studies Foundation without waiting for a quarterly batch.",
+  },
+];
+
+const TEST_SERIES_SHOWCASE_TABS: FeatureShowcaseTab[] = [
+  {
+    id: "awsdp-daily",
+    code: "AWSDP+",
+    label: "AWSDP+ Daily Answer Writing",
+    summary: "Daily 09:00 AM GS I–IV prompts with 48-hour mentor script audits.",
+    title: "AWSDP+ Daily Answer Writing Sprint",
+    badge: "Daily Sprint · 48-Hour SLA",
+    body: "Build 7-minute writing reflexes and UPSC Mains directive precision with rolling Monday intakes across English and हिन्दी streams.",
+    highlights: [
+      "120 daily prompts mapped to GS I–IV and Current Connect directives",
+      "Line-by-line faculty rubric on structure, constitutional cases, and diagrams",
+      "Bilingual English and हिन्दी model synopses with weekly mentor debriefs",
+      "Campus desk submission across 8 cities or PDF upload on KOL Online",
+    ],
+    ctaLabel: "Explore AWSDP+ Program",
+    ctaHref: "/courses/awsdp-plus",
+  },
+  {
+    id: "prelims-pts",
+    code: "PTS 2026",
+    label: "Prelims Test Series (PTS)",
+    summary: "32 sectional, Current Connect, and full-length GS + CSAT tests.",
+    title: "Prelims Test Series (PTS)",
+    badge: "32 Prelims Tests · EN / हिन्दी",
+    body: "Calibrate UPSC Prelims accuracy under negative-marking pressure through progressive NCERT, standard reference, and CSAT full-length simulations.",
+    highlights: [
+      "32 structured tests covering NCERT foundations, sectional GS, and CSAT",
+      "Statement-elimination accuracy tracking and All-India rank analytics",
+      "Current Connect integration for high-yield government schemes and PIB themes",
+      "Detailed bilingual explanation booklets after every scheduled test window",
+    ],
+    ctaLabel: "Enroll in Prelims PTS",
+    ctaHref: "/admissions",
+  },
+  {
+    id: "mains-mts",
+    code: "MTS 2026",
+    label: "Mains Test Series (MTS)",
+    summary: "20 simulated Mains GS I–IV and Essay tests with 48-hour evaluation.",
+    title: "Integrated Mains Test Series (MTS)",
+    badge: "20 Mains Tests · 48-Hour Review",
+    body: "Master 3-hour paper completion across GS Papers I–IV and Essay with strict UPSC evaluation rubrics and personalized mentor calibration.",
+    highlights: [
+      "20 sectional and full-length simulated papers across GS I–IV and Essay",
+      "Evaluated copies returned within 48 hours with actionable enrichment notes",
+      "1-on-1 mentor review sessions to eliminate structural and time-pacing gaps",
+      "Flexible Offline center testing or digital evaluation via KOL Online",
+    ],
+    ctaLabel: "View Mains 2025 Strategy",
+    ctaHref: "/mains-2025",
+  },
+  {
+    id: "pt-shala",
+    code: "PT-SHALA",
+    label: "PT Shala & Nitya Parikshan",
+    summary: "Daily objective recall drills and continuous Prelims retention loops.",
+    title: "PT Shala & Nitya Parikshan",
+    badge: "Daily Objective Recall",
+    body: "Eliminate pre-Prelims syllabus amnesia with KSG daily objective practice sessions linking static concepts directly to current developments.",
+    highlights: [
+      "Daily curated Prelims MCQs aligned with UPSC multi-statement patterns",
+      "Nitya Parikshan continuous assessment for steady weekly score progression",
+      "Topic-wise weak-area diagnostics synced with KSG GS Foundation modules",
+      "Accessible on KOL Online alongside live faculty doubt-clearing briefings",
+    ],
+    ctaLabel: "Explore PT Shala",
+    ctaHref: "/pt-shala",
   },
 ];
 
@@ -230,7 +302,7 @@ export default function TestSeriesPage() {
           <div className="stack-md">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Test Series & AWSDP+" }]} />
             <p className="eyebrow">EVALUATION &amp; DAILY PRACTICE · PRELIMS, MAINS &amp; OPTIONAL</p>
-            <h1>Test Series &amp; AWSDP+</h1>
+            <h1 className="hero-title">Test Series &amp; AWSDP+</h1>
             <p className="muted-copy" style={{ fontSize: "1.0625rem", maxWidth: "66ch" }}>
               Convert syllabus coverage into UPSC Civil Services marks with KSG Prelims Test Series
               (PTS), Integrated Mains Test Series (MTS), AWSDP+ daily answer writing, and specialist
@@ -250,7 +322,31 @@ export default function TestSeriesPage() {
         </div>
       </section>
 
-      <section className="section section-alt" aria-label="Test Series schedule and fee matrix">
+      <section className="section section-alt" aria-label="KSG Test Series interactive spotlight">
+        <div className="container stack-lg">
+          <div className="stack-sm">
+            <p className="eyebrow">PROGRAM SPOTLIGHT · EVALUATION TRACKS</p>
+            <h2 id="test-series-showcase-heading">
+              Choose the Testing Architecture for Your UPSC Stage
+            </h2>
+            <p className="muted-copy" style={{ maxWidth: "65ch" }}>
+              Switch across AWSDP+ Daily Answer Writing, Prelims PTS, Mains MTS, and PT Shala to
+              inspect evaluation SLAs, deliverables, and enrollment paths.
+            </p>
+          </div>
+
+          <FeatureShowcaseTabs
+            headingId="test-series-showcase-heading"
+            tabs={TEST_SERIES_SHOWCASE_TABS}
+          />
+        </div>
+      </section>
+
+      <section
+        className="section"
+        style={{ background: "var(--color-surface)" }}
+        aria-label="Test Series schedule and fee matrix"
+      >
         <div className="container stack-lg">
           <SectionHeader
             eyebrow="SCHEDULE & FEE MATRIX"
@@ -262,7 +358,7 @@ export default function TestSeriesPage() {
         </div>
       </section>
 
-      <section className="section" aria-label="AWSDP+ 48-hour evaluation workflow">
+      <section className="section section-alt" aria-label="AWSDP+ 48-hour evaluation workflow">
         <div className="container stack-lg">
           <SectionHeader
             eyebrow="AWSDP+ DEEP-DIVE"
@@ -351,7 +447,11 @@ export default function TestSeriesPage() {
         </div>
       </section>
 
-      <section className="section section-alt" aria-label="Test Series frequently asked questions">
+      <section
+        className="section"
+        style={{ background: "var(--color-surface)" }}
+        aria-label="Test Series frequently asked questions"
+      >
         <div className="container stack-lg">
           <SectionHeader
             eyebrow="FREQUENTLY ASKED QUESTIONS"
