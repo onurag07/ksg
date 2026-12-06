@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
 import { Breadcrumbs, ButtonLink, SectionHeader } from "@/components/ui/Primitives";
 import { SEED_CENTERS, type SeedCenter } from "@/lib/data/seed/centers";
+import { buildBranchSchema, buildBreadcrumbSchema } from "@/lib/seo/schema";
 
 export const dynamicParams = false;
 
@@ -25,6 +27,12 @@ export async function generateStaticParams() {
   return Array.from(ids).map((id) => ({ id }));
 }
 
+function getCenterDisplayName(center: SeedCenter): string {
+  return center.id === "delhi-orn"
+    ? "Old Rajendra Nagar Flagship (ORN)"
+    : center.branchName;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -36,14 +44,23 @@ export async function generateMetadata({
     return { title: "Campus Not Found" };
   }
 
-  const displayName =
-    center.id === "delhi-orn"
-      ? "Old Rajendra Nagar Flagship (ORN)"
-      : center.branchName;
+  const displayName = getCenterDisplayName(center);
+  const title = `KSG ${center.city} — ${displayName}`;
+  const description = `KSG India ${center.city} (${center.branchName}) UPSC coaching campus at ${center.address}. Upcoming batch: ${center.upcomingBatchDate}. Call ${center.phone}.`;
+  const canonicalPath = `/centers/${id}`;
 
   return {
-    title: `KSG ${center.city} — ${displayName}`,
-    description: `KSG India ${center.city} (${center.branchName}) UPSC coaching campus at ${center.address}. Upcoming batch: ${center.upcomingBatchDate}. Call ${center.phone}.`,
+    title,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${title} | KSG India`,
+      description,
+      url: canonicalPath,
+      type: "website",
+    },
   };
 }
 
@@ -58,10 +75,24 @@ export default async function CenterDetailPage({
     notFound();
   }
 
+  const branchTitle = `KSG ${center.city} — ${getCenterDisplayName(center)}`;
   const siblingCenters = SEED_CENTERS.filter((item) => item.id !== center.id).slice(0, 4);
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildBranchSchema({
+            ...center,
+            name: branchTitle,
+          }),
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Centers", path: "/centers" },
+            { name: branchTitle, path: `/centers/${id}` },
+          ]),
+        ]}
+      />
       <section className="section" style={{ background: "var(--color-surface)" }}>
         <div className="container stack-lg">
           <div className="stack-md">

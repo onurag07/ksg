@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { AccordionGroup } from "@/components/ui/AccordionGroup";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
 import { Breadcrumbs, ButtonLink, SectionHeader } from "@/components/ui/Primitives";
 import type { EditorialPageData } from "@/lib/data/seed/footer-pages";
+import { buildFaqSchema } from "@/lib/seo/schema";
 
 export interface EditorialBreadcrumbItem {
   label: string;
@@ -70,6 +72,7 @@ export function EditorialPageView({
 
   return (
     <>
+      {data.faqs?.length ? <JsonLd data={buildFaqSchema(data.faqs)} /> : null}
       <section className="section" style={{ background: "var(--color-surface)" }}>
         <div className="container">
           <Breadcrumbs items={breadcrumbs} />

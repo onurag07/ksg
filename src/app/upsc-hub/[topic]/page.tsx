@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UpscHubFilterClient } from "@/components/ksg/CentersHubFilterClient";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
 import { Breadcrumbs, ButtonLink, SectionHeader } from "@/components/ui/Primitives";
 import {
@@ -12,6 +13,7 @@ import {
   type SeedUpscHubItem,
 } from "@/lib/data/seed/upsc-hub";
 import { PORTAL_LINKS } from "@/lib/ksg/queries";
+import { buildBreadcrumbSchema } from "@/lib/seo/schema";
 
 export const dynamicParams = false;
 
@@ -225,9 +227,20 @@ export async function generateMetadata({
   if (!entry) {
     return { title: "UPSC Hub Topic Not Found" };
   }
+  const title = `${entry.title} | UPSC Exam Hub`;
+  const canonicalPath = `/upsc-hub/${topic}`;
   return {
-    title: `${entry.title} | UPSC Exam Hub`,
+    title,
     description: entry.description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${title} | KSG India`,
+      description: entry.description,
+      url: canonicalPath,
+      type: "website",
+    },
   };
 }
 
@@ -252,6 +265,13 @@ export default async function UpscTopicPage({
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "UPSC Exam Hub", path: "/upsc-hub" },
+          { name: entry.title, path: `/upsc-hub/${topic}` },
+        ])}
+      />
       <section className="section" style={{ background: "var(--color-surface)" }}>
         <div className="container stack-lg">
           <div className="stack-md">

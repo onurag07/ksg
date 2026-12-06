@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { AccordionGroup } from "@/components/ui/AccordionGroup";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
 import { Breadcrumbs, ButtonLink, SectionHeader } from "@/components/ui/Primitives";
 import { getAllCourses, getCourseBySlug } from "@/lib/ksg/queries";
 import type { CourseProgram } from "@/lib/ksg/schemas";
+import { buildBreadcrumbSchema, buildCourseSchema } from "@/lib/seo/schema";
 
 export const dynamicParams = false;
 
@@ -46,9 +48,21 @@ export async function generateMetadata({
   if (!course) {
     return { title: "Program Not Found" };
   }
+  const title = `${course.title} (${course.code})`;
+  const canonicalPath = `/courses/${course.slug}`;
   return {
-    title: `${course.title} (${course.code})`,
+    title,
     description: course.summary,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${title} | KSG India`,
+      description: course.summary,
+      url: canonicalPath,
+      type: "website",
+      images: [course.imageSrc],
+    },
   };
 }
 
@@ -73,6 +87,16 @@ export default async function CourseDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildCourseSchema(course),
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Courses", path: "/courses" },
+            { name: course.title, path: `/courses/${course.slug}` },
+          ]),
+        ]}
+      />
       <section className="section" style={{ background: "var(--color-surface)" }}>
         <div className="container">
           <Breadcrumbs
