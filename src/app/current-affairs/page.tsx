@@ -37,7 +37,7 @@ const STUDY_RESOURCE_CTAS = [
     title: "Nitya Parikshan & Prelims",
     description:
       "Reinforce daily current affairs with UPSC-grade statement-based MCQs and elimination drills in English and हिन्दी.",
-    href: "/courses/nitya-parikshan",
+    href: "/test-series",
     ctaLabel: "Explore Nitya Parikshan",
   },
   {

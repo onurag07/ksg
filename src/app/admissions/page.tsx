@@ -194,8 +194,8 @@ export default function AdmissionsPage() {
       <section className="section" aria-label="Course and batch intake schedule">
         <div className="container stack-lg">
           <SectionHeader
-            eyebrow="BATCH INTAKE &amp; PROGRAMS"
-            title="Course &amp; Batch Intake Schedule"
+            eyebrow="BATCH INTAKE & PROGRAMS"
+            title="Course & Batch Intake Schedule"
             subtitle="Compare upcoming batch dates, delivery formats, durations, and indicative fees across all KSG India classroom and online tracks."
           />
 
@@ -336,7 +336,7 @@ export default function AdmissionsPage() {
         <div className="container stack-lg">
           <SectionHeader
             eyebrow="ADMISSIONS FAQ"
-            title="Common Questions on Enrollment, Medium &amp; Fee Plans"
+            title="Common Questions on Enrollment, Medium & Fee Plans"
             subtitle="Clear, direct answers on joining KSG India classroom batches and KSG Online Learning (KOL)."
           />
           <AccordionGroup items={ADMISSION_FAQS} />

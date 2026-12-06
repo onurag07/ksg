@@ -198,8 +198,8 @@ export default function PayFeesPage() {
       <section className="section" aria-label="Installment terms and verification policy">
         <div className="container stack-lg">
           <SectionHeader
-            eyebrow="INSTALLMENT TERMS &amp; VERIFICATION"
-            title="Installment Schedule &amp; Receipt Confirmation Policy"
+            eyebrow="INSTALLMENT TERMS & VERIFICATION"
+            title="Installment Schedule & Receipt Confirmation Policy"
             subtitle="All installment tranches and bank transfer verifications are processed Monday through Saturday (09:30 AM – 06:30 PM) with official GST tax invoices."
           />
 

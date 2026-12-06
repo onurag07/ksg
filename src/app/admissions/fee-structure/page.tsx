@@ -55,7 +55,7 @@ const CORE_PROGRAM_FEES = [
     mode: "Offline Classroom (Bhopal & Indore) / Online Track",
     fee: "₹1,25,000 Offline (₹45,000 Online Modular Track)",
     notes: "MPPSC Prelims, Mains Paper I–VI & Mock Interview mentorship",
-    href: "/courses/prayas-ksg-mppsc",
+    href: "/prayas-ksg-mppsc",
   },
   {
     program: "Personalized Mentorship Program (PMP)",
@@ -82,7 +82,7 @@ const CORE_PROGRAM_FEES = [
     mode: "Hybrid (Delhi NCR & KOL Online)",
     fee: "₹25,000",
     notes: "Mains answer structuring, data banks & timed output drills",
-    href: "/courses/cbop",
+    href: "/cbop",
   },
   {
     program: "PT-Shala Prelims Readiness Program",
@@ -91,7 +91,7 @@ const CORE_PROGRAM_FEES = [
     mode: "Offline + KOL Online",
     fee: "₹18,000",
     notes: "High-yield static revision, 18-month current affairs & CSAT",
-    href: "/courses/pt-shala",
+    href: "/pt-shala",
   },
   {
     program: "PYQs with Dr. A.R. Khan",
@@ -100,7 +100,7 @@ const CORE_PROGRAM_FEES = [
     mode: "KOL Online + Delhi ORN",
     fee: "₹12,000",
     notes: "10+ year Prelims & Mains PYQ trend deconstruction seminar",
-    href: "/courses/pyqs-with-dr-a-r-khan",
+    href: "/pyqs-with-dr-a-r-khan",
   },
   {
     program: "Nitya Parikshan Daily Assessment Track",
@@ -109,7 +109,7 @@ const CORE_PROGRAM_FEES = [
     mode: "Online (ksglive.com)",
     fee: "₹6,000",
     notes: "Daily UPSC-grade MCQs & weekend cumulative scorecards",
-    href: "/courses/nitya-parikshan",
+    href: "/test-series",
   },
 ] as const;
 
@@ -213,8 +213,8 @@ export default function FeeStructurePage() {
       <section className="section section-alt" aria-label="Core UPSC and State PCS fee table">
         <div className="container stack-lg">
           <SectionHeader
-            eyebrow="FOUNDATION &amp; MENTORSHIP TRACKS"
-            title="GS Foundation (GSFC), AFC, Prayas MPPSC &amp; Mentorship Fees"
+            eyebrow="FOUNDATION & MENTORSHIP TRACKS"
+            title="GS Foundation (GSFC), AFC, Prayas MPPSC & Mentorship Fees"
             subtitle="All fees are listed in Indian Rupees (INR). Offline classroom fees apply across Delhi ORN, Mukherjee Nagar, Bhopal, Indore, Jaipur, Patna, Bengaluru, and Kolkata as per batch availability."
           />
 
@@ -261,8 +261,8 @@ export default function FeeStructurePage() {
       <section className="section" aria-label="Optional subjects and test series fee table">
         <div className="container stack-lg">
           <SectionHeader
-            eyebrow="OPTIONALS &amp; EVALUATION SERIES"
-            title="Optional Subjects &amp; Test Series Fee Schedule"
+            eyebrow="OPTIONALS & EVALUATION SERIES"
+            title="Optional Subjects & Test Series Fee Schedule"
             subtitle="Structured coaching for UPSC Mains Optional papers alongside Prelims PTS, Mains MTS, and AWSDP+ daily answer writing."
           />
 
@@ -301,7 +301,7 @@ export default function FeeStructurePage() {
         <div className="container stack-lg">
           <SectionHeader
             eyebrow="FINANCIAL FLEXIBILITY"
-            title="Installment Schedules &amp; Scholarship Support"
+            title="Installment Schedules & Scholarship Support"
             subtitle="Structured installment tranches and merit-based fee waivers ensure disciplined aspirants can start preparation without delay."
           />
 
@@ -408,7 +408,7 @@ export default function FeeStructurePage() {
         <div className="container stack-lg">
           <SectionHeader
             eyebrow="FEE CLARIFICATIONS"
-            title="Questions on GST, Installments &amp; Scholarships"
+            title="Questions on GST, Installments & Scholarships"
           />
           <AccordionGroup items={FEE_FAQS} />
         </div>

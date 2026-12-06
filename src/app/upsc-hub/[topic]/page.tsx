@@ -92,7 +92,7 @@ const TOPIC_CONFIG: Record<TopicSlug, TopicMetadataEntry> = {
       "Statement-pair and assertion-reason elimination drills for recent UPSC trends",
       "Dedicated CSAT comprehension and Class X quantitative accuracy labs",
     ],
-    recommendedCourseHref: "/courses/pt-shala",
+    recommendedCourseHref: "/pt-shala",
     recommendedCourseLabel: "Explore PT-Shala Prelims Track",
   },
   mains: {
@@ -128,7 +128,7 @@ const TOPIC_CONFIG: Record<TopicSlug, TopicMetadataEntry> = {
       "HIeFeeds diplomatic and domestic policy dossiers for balanced board viewpoints",
       "Simulated interview panels with retired civil servants and Dr. A.R. Khan",
     ],
-    recommendedCourseHref: "/interview",
+    recommendedCourseHref: "/upsc-hub/interviews",
     recommendedCourseLabel: "Try AI Interview Readiness Studio",
   },
   notification: {
@@ -162,7 +162,7 @@ const TOPIC_CONFIG: Record<TopicSlug, TopicMetadataEntry> = {
       "Recurrent Mains GS themes mapped directly to micro-syllabus nodes",
       "Annotated bilingual workbooks in PYQs with Dr. A.R. Khan",
     ],
-    recommendedCourseHref: "/courses/pyqs-with-dr-a-r-khan",
+    recommendedCourseHref: "/pyqs-with-dr-a-r-khan",
     recommendedCourseLabel: "PYQs with Dr. A.R. Khan",
   },
 };
