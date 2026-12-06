@@ -1,0 +1,372 @@
+{
+  "project": {
+    "name": "projects/7523676788232374854",
+    "title": "KSG India Website Redesign",
+    "visibility": "PRIVATE",
+    "createTime": "2026-12-06T15:29:06.852285Z",
+    "updateTime": "2026-12-06T17:00:53.438580Z",
+    "projectType": "DESIGN_V2",
+    "thumbnailScreenshot": {
+      "name": "projects/7523676788232374854/files/7563881672230555646",
+      "downloadUrl": "https://lh3.googleusercontent.com/aida/ALJJyrCRTF0JsGgOjJXiHFF0gxrTmXKIfyOcO8k81NFwmd_3FN_2kKF_GDulWqfpAXueByHKudW3qIzOfQdNQzLWRGwF4YR7zZQOv1YcFpVOk-8vctLVHaC2wfDuazl3S5Dh_XV4e4pWHiOdEI1S_krtV0PcbL_t6YE_sSqb8hiJsi1LHlDVWGA3bwiOzG5AjnapS0Um1B77N8Y51MzZiHnh-XH8-P6qNTAbK81YxcnzSO1T"
+    },
+    "origin": "WEB",
+    "deviceType": "DESKTOP",
+    "designTheme": {
+      "colorMode": "LIGHT",
+      "font": "NEWSREADER",
+      "roundness": "ROUND_FOUR",
+      "customColor": "#00236f",
+      "headlineFont": "NEWSREADER",
+      "bodyFont": "PLUS_JAKARTA_SANS",
+      "labelFont": "JETBRAINS_MONO",
+      "namedColors": {
+        "inverse_on_surface": "#eff1f3",
+        "tertiary_fixed_dim": "#ffb5a1",
+        "outline_variant": "#c5c5d3",
+        "on_primary_fixed_variant": "#29428c",
+        "secondary": "#904d00",
+        "surface_container_low": "#f2f4f6",
+        "surface_container_high": "#e7e8eb",
+        "on_error": "#ffffff",
+        "secondary_fixed": "#ffdcc3",
+        "on_primary_fixed": "#00164e",
+        "primary_container": "#00236f",
+        "on_secondary": "#ffffff",
+        "primary_fixed": "#dce1ff",
+        "surface_dim": "#d8dadd",
+        "on_error_container": "#93000a",
+        "on_tertiary_container": "#da765a",
+        "outline": "#757682",
+        "on_tertiary_fixed_variant": "#7b2e18",
+        "surface_container_highest": "#e1e2e5",
+        "on_background": "#191c1e",
+        "tertiary_container": "#551201",
+        "surface_tint": "#425aa6",
+        "secondary_container": "#fca558",
+        "primary_fixed_dim": "#b5c4ff",
+        "error_container": "#ffdad6",
+        "primary": "#001142",
+        "surface_container": "#eceef0",
+        "secondary_fixed_dim": "#ffb77c",
+        "on_secondary_fixed": "#2f1500",
+        "surface_variant": "#e1e2e5",
+        "tertiary_fixed": "#ffdbd1",
+        "on_surface_variant": "#444651",
+        "inverse_primary": "#b5c4ff",
+        "on_tertiary_fixed": "#3b0900",
+        "tertiary": "#320600",
+        "surface_bright": "#f8f9fc",
+        "surface_container_lowest": "#ffffff",
+        "on_surface": "#191c1e",
+        "inverse_surface": "#2e3133",
+        "on_primary_container": "#778ede",
+        "background": "#f8f9fc",
+        "on_primary": "#ffffff",
+        "on_secondary_fixed_variant": "#6e3900",
+        "on_tertiary": "#ffffff",
+        "surface": "#f8f9fc",
+        "on_secondary_container": "#713b00",
+        "error": "#ba1a1a"
+      },
+      "designMd": "---\nname: KSG India Civic Academy\ncolors:\n  surface: '#f8f9fc'\n  surface-dim: '#d8dadd'\n  surface-bright: '#f8f9fc'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#f2f4f6'\n  surface-container: '#eceef0'\n  surface-container-high: '#e7e8eb'\n  surface-container-highest: '#e1e2e5'\n  on-surface: '#191c1e'\n  on-surface-variant: '#444651'\n  inverse-surface: '#2e3133'\n  inverse-on-surface: '#eff1f3'\n  outline: '#757682'\n  outline-variant: '#c5c5d3'\n  surface-tint: '#425aa6'\n  primary: '#001142'\n  on-primary: '#ffffff'\n  primary-container: '#00236f'\n  on-primary-container: '#778ede'\n  inverse-primary: '#b5c4ff'\n  secondary: '#904d00'\n  on-secondary: '#ffffff'\n  secondary-container: '#fca558'\n  on-secondary-container: '#713b00'\n  tertiary: '#320600'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#551201'\n  on-tertiary-container: '#da765a'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#dce1ff'\n  primary-fixed-dim: '#b5c4ff'\n  on-primary-fixed: '#00164e'\n  on-primary-fixed-variant: '#29428c'\n  secondary-fixed: '#ffdcc3'\n  secondary-fixed-dim: '#ffb77c'\n  on-secondary-fixed: '#2f1500'\n  on-secondary-fixed-variant: '#6e3900'\n  tertiary-fixed: '#ffdbd1'\n  tertiary-fixed-dim: '#ffb5a1'\n  on-tertiary-fixed: '#3b0900'\n  on-tertiary-fixed-variant: '#7b2e18'\n  background: '#f8f9fc'\n  on-background: '#191c1e'\n  surface-variant: '#e1e2e5'\ntypography:\n  display-lg:\n    fontFamily: Newsreader\n    fontSize: 48px\n    fontWeight: '500'\n    lineHeight: 56px\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Newsreader\n    fontSize: 32px\n    fontWeight: '500'\n    lineHeight: 40px\n    letterSpacing: -0.015em\n  headline-lg:\n    fontFamily: Newsreader\n    fontSize: 36px\n    fontWeight: '500'\n    lineHeight: 44px\n    letterSpacing: -0.015em\n  headline-lg-mobile:\n    fontFamily: Newsreader\n    fontSize: 28px\n    fontWeight: '500'\n    lineHeight: 36px\n    letterSpacing: -0.01em\n  headline-md:\n    fontFamily: Newsreader\n    fontSize: 24px\n    fontWeight: '500'\n    lineHeight: 32px\n    letterSpacing: -0.01em\n  headline-sm:\n    fontFamily: Newsreader\n    fontSize: 20px\n    fontWeight: '500'\n    lineHeight: 28px\n  body-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 18px\n    fontWeight: '400'\n    lineHeight: 28px\n  body-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 14px\n    fontWeight: '600'\n    lineHeight: 20px\n    letterSpacing: 0.01em\n  label-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 12px\n    fontWeight: '600'\n    lineHeight: 16px\n    letterSpacing: 0.02em\n  mono-md:\n    fontFamily: JetBrains Mono\n    fontSize: 14px\n    fontWeight: '500'\n    lineHeight: 20px\n    letterSpacing: 0.02em\nrounded:\n  sm: 0.125rem\n  DEFAULT: 0.25rem\n  md: 0.375rem\n  lg: 0.5rem\n  xl: 0.75rem\n  full: 9999px\nspacing:\n  gutter: 1.5rem\n  margin: 1.5rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.5rem\n  space-xl: 2.5rem\n---\n\n## Brand & Style\n\nThis design system establishes an editorial, authoritative academic aesthetic tailored for civil services aspirants, scholars, and academic mentors. The interface evokes institutional trust, intellectual rigor, and calm focus—balancing classical publishing heritage with modern, structured utility.\n\nThe visual language combines **Minimalism** and **Corporate / Modern** principles: generous whitespace, a restrained high-contrast palette, crisp hairline dividers, and a disciplined typographic hierarchy. Every surface and interaction is designed to minimize cognitive friction and foreground dense educational content, schedules, and admissions workflows.\n\n## Colors\n\nThe palette is anchored in institutional authority and warm, actionable contrast on a cool, paper-like canvas:\n\n- **Primary (Oxford Cobalt):** `#00236F` (with `#1E3A8A` for interactive hover/active states and `#FFFFFF` for on-primary text). Reserved for primary navigation, institutional headers, and key structural accents.\n- **Secondary (Warm Amber):** `#904D00` for high-contrast secondary CTAs, `#D97707` for accent highlights, and `#FFEDE3` for soft container backgrounds.\n- **Canvas & Surfaces:** Cool Mist (`#F7F9FC`) serves as the primary page canvas. Crisp White (`#FFFFFF`) is used for elevated content cards, while subtle slate containers (`#F2F4F7` and `#ECEEF1`) delineate secondary panels, sidebars, and table headers.\n- **Ink & Borders:** Charcoal Ink (`#191C1E`) is used for primary body copy and headings, `#444651` for muted metadata and captions, and `#C5C5D3` for 1px hairline outlines and dividers.\n\n## Typography\n\nThe typographic system pairs editorial gravitas with modern legibility:\n\n- **Display & Section Headlines (`Newsreader`):** Used for hero titles, article headers, and major section dividers. Maintain tight negative letter-spacing (`-0.01em` to `-0.02em`) at larger sizes. On mobile viewports (`< 768px`), step down to `display-lg-mobile` and `headline-lg-mobile` to preserve comfortable line lengths.\n- **UI & Body Copy (`Plus Jakarta Sans`):** Used for all body paragraphs, navigation items, form labels, and interactive controls.\n- **Structured Data (`JetBrains Mono`):** Applied strictly to phone numbers, office hours, batch codes, and tabular schedules. Always enable `font-variant-numeric: tabular-nums` on monospace elements to ensure vertical alignment in lists and tables.\n\n## Layout & Spacing\n\nThe layout is governed by a **12-column architectural grid** constrained to a `1280px` maximum width, centered within the viewport.\n\n- **Desktop (`>= 1024px`):** 12 columns with `24px` (`1.5rem`) gutters and `24px` outer margins. Content blocks typically span 4, 6, 8, or 12 columns.\n- **Tablet (`768px – 1023px`):** 8 columns with `24px` gutters and `24px` outer margins. Multi-column editorial layouts reflow into 2-column or stacked 8-column sections.\n- **Mobile (`< 768px`):** 4 columns with `16px` (`1rem`) gutters and `16px` outer margins. All multi-column cards stack vertically.\n\nUse `space-xs` (`4px`) and `space-sm` (`8px`) for tight internal component padding (e.g., badges, icon-to-label gaps). Use `space-md` (`16px`) and `space-lg` (`24px`) for card padding and form field spacing, and `space-xl` (`40px`) for vertical separation between major content sections.\n\n## Elevation & Depth\n\nThis design system relies on **low-contrast outlines** and **tonal layers** rather than heavy drop shadows.\n\n- **Surface Hierarchy:** Depth is communicated by stepping between the Cool Mist canvas (`#F7F9FC`), subtle slate containers (`#F2F4F7`, `#ECEEF1`), and crisp White cards (`#FFFFFF`).\n- **Hairline Dividers:** Use `1px solid #C5C5D3` borders to define card boundaries, table rows, and structural grid intersections. Avoid ambient or diffused shadows on static cards; reserve subtle elevation only for transient overlays such as dropdown menus or modals.\n\n## Shapes\n\nThe shape language is **Soft** (`1`), featuring a crisp `4px` (`0.25rem`) border radius across buttons, input fields, cards, and containers. This subtle rounding softens the rigid architectural grid without sacrificing the sharp, editorial precision of the interface.\n\n## Components\n\n- **Buttons:** Primary actions use Oxford Cobalt (`#00236F`, hover `#1E3A8A`) with `#FFFFFF` text and a `4px` radius. Secondary CTAs use Warm Amber (`#904D00`, hover `#D97707`) with `#FFFFFF` text, or a `#FFEDE3` container with `#904D00` text for low-emphasis actions.\n- **Chips & Badges:** Use `4px` radius with `#F2F4F7` or `#FFEDE3` backgrounds and `1px solid #C5C5D3` outlines. Text uses `label-md` in `#191C1E` or `#904D00`.\n- **Lists & Schedules:** Separate list items with `1px solid #C5C5D3` hairline dividers. Use `JetBrains Mono` with `tabular-nums` for phone numbers, dates, and office hours.\n- **Checkboxes & Radio Buttons:** `1px solid #C5C5D3` borders on `#FFFFFF` backgrounds, transitioning to `#00236F` fill with `#FFFFFF` indicator when checked.\n- **Input Fields:** `#FFFFFF` background, `1px solid #C5C5D3` border, `4px` radius, and `Plus Jakarta Sans` labels positioned above the field. Focus states use a `2px` `#00236F` outline.\n- **Cards:** Crisp White (`#FFFFFF`) background, `1px solid #C5C5D3` hairline border, `4px` radius, and `24px` (`space-lg`) internal padding.",
+      "colorVariant": "FIDELITY",
+      "overridePrimaryColor": "#00236f",
+      "overrideSecondaryColor": "#904d00",
+      "overrideNeutralColor": "#191c1e",
+      "spacingScale": 2,
+      "typography": {
+        "body-lg": {
+          "fontFamily": "Plus Jakarta Sans",
+          "fontSize": "18px",
+          "fontWeight": "400",
+          "lineHeight": "28px"
+        },
+        "label-lg": {
+          "fontFamily": "Plus Jakarta Sans",
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "letterSpacing": "0.01em"
+        },
+        "body-md": {
+          "fontFamily": "Plus Jakarta Sans",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px"
+        },
+        "label-md": {
+          "fontFamily": "Plus Jakarta Sans",
+          "fontSize": "12px",
+          "fontWeight": "600",
+          "lineHeight": "16px",
+          "letterSpacing": "0.02em"
+        },
+        "headline-sm": {
+          "fontFamily": "Newsreader",
+          "fontSize": "20px",
+          "fontWeight": "500",
+          "lineHeight": "28px"
+        },
+        "headline-lg": {
+          "fontFamily": "Newsreader",
+          "fontSize": "36px",
+          "fontWeight": "500",
+          "lineHeight": "44px",
+          "letterSpacing": "-0.015em"
+        },
+        "display-lg-mobile": {
+          "fontFamily": "Newsreader",
+          "fontSize": "32px",
+          "fontWeight": "500",
+          "lineHeight": "40px",
+          "letterSpacing": "-0.015em"
+        },
+        "display-lg": {
+          "fontFamily": "Newsreader",
+          "fontSize": "48px",
+          "fontWeight": "500",
+          "lineHeight": "56px",
+          "letterSpacing": "-0.02em"
+        },
+        "mono-md": {
+          "fontFamily": "JetBrains Mono",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px",
+          "letterSpacing": "0.02em"
+        },
+        "body-sm": {
+          "fontFamily": "Plus Jakarta Sans",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px"
+        },
+        "headline-md": {
+          "fontFamily": "Newsreader",
+          "fontSize": "24px",
+          "fontWeight": "500",
+          "lineHeight": "32px",
+          "letterSpacing": "-0.01em"
+        },
+        "headline-lg-mobile": {
+          "fontFamily": "Newsreader",
+          "fontSize": "28px",
+          "fontWeight": "500",
+          "lineHeight": "36px",
+          "letterSpacing": "-0.01em"
+        }
+      },
+      "spacing": {
+        "margin": "1.5rem",
+        "gutter": "1.5rem",
+        "space-sm": "0.5rem",
+        "space-md": "1rem",
+        "space-lg": "1.5rem",
+        "space-xl": "2.5rem",
+        "space-xs": "0.25rem"
+      },
+      "headlineFontFamily": "Newsreader",
+      "bodyFontFamily": "Plus Jakarta Sans",
+      "labelFontFamily": "JetBrains Mono"
+    },
+    "screenInstances": [
+      {
+        "id": "node_9698642809892752609",
+        "width": 960,
+        "height": 1440,
+        "label": "KSG India — Design System",
+        "sourceAsset": "assets/canvas_node_node_9698642809892752609",
+        "type": "DESIGN_SYSTEM_INSTANCE"
+      },
+      {
+        "id": "node_7262491889573191441",
+        "sourceScreen": "projects/7523676788232374854/screens/node_7262491889573191441",
+        "x": 1060,
+        "width": 1280,
+        "height": 3204,
+        "label": "Home — KSG India",
+        "type": "SCREEN_INSTANCE"
+      },
+      {
+        "id": "node_18115582900403021008",
+        "sourceScreen": "projects/7523676788232374854/screens/node_18115582900403021008",
+        "x": 2440,
+        "width": 1280,
+        "height": 2082,
+        "label": "About Us & Dr. Khan",
+        "type": "SCREEN_INSTANCE"
+      },
+      {
+        "id": "node_11352303624075655047",
+        "sourceScreen": "projects/7523676788232374854/screens/node_11352303624075655047",
+        "x": 3820,
+        "width": 1280,
+        "height": 1496,
+        "label": "Courses & Programs",
+        "type": "SCREEN_INSTANCE"
+      },
+      {
+        "id": "node_10346018071680429092",
+        "sourceScreen": "projects/7523676788232374854/screens/node_10346018071680429092",
+        "x": 1060,
+        "y": 3404,
+        "width": 1280,
+        "height": 1885,
+        "label": "Admission & Fee Portal",
+        "type": "SCREEN_INSTANCE"
+      },
+      {
+        "id": "node_2512727288470281217",
+        "sourceScreen": "projects/7523676788232374854/screens/node_2512727288470281217",
+        "x": 2440,
+        "y": 3404,
+        "width": 1280,
+        "height": 1777,
+        "label": "UPSC Exam Hub",
+        "type": "SCREEN_INSTANCE"
+      },
+      {
+        "id": "node_1111909398295136773",
+        "sourceScreen": "projects/7523676788232374854/screens/node_1111909398295136773",
+        "x": 3820,
+        "y": 3404,
+        "width": 1280,
+        "height": 1866,
+        "label": "Current Affairs & Blog",
+        "type": "SCREEN_INSTANCE"
+      }
+    ],
+    "metadata": {
+      "userRole": "OWNER"
+    },
+    "sharingSettings": {
+      "permissions": [
+        {
+          "id": "1083475325076",
+          "role": "OWNER",
+          "email": "mranurag101@gmail.com"
+        }
+      ],
+      "accessType": "RESTRICTED"
+    },
+    "dataBoundary": "CONSUMER_3P"
+  },
+  "designSystem": {
+    "name": "assets/canvas_node_node_9698642809892752609",
+    "displayName": "KSG India — Design System"
+  },
+  "screens": [
+    {
+      "name": "projects/7523676788232374854/screens/node_7262491889573191441",
+      "title": "Home — KSG India",
+      "screenshot": {},
+      "htmlCode": {
+        "name": "projects/7523676788232374854/files/node_7262491889573191441",
+        "mimeType": "text/html"
+      },
+      "width": "1280",
+      "height": "3204",
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "slug": "home"
+    },
+    {
+      "name": "projects/7523676788232374854/screens/node_18115582900403021008",
+      "title": "About Us & Dr. Khan",
+      "screenshot": {},
+      "htmlCode": {
+        "name": "projects/7523676788232374854/files/node_18115582900403021008",
+        "mimeType": "text/html"
+      },
+      "width": "1280",
+      "height": "2082",
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "slug": "about"
+    },
+    {
+      "name": "projects/7523676788232374854/screens/node_11352303624075655047",
+      "title": "Courses & Programs",
+      "screenshot": {},
+      "htmlCode": {
+        "name": "projects/7523676788232374854/files/node_11352303624075655047",
+        "mimeType": "text/html"
+      },
+      "width": "1280",
+      "height": "1496",
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "slug": "courses"
+    },
+    {
+      "name": "projects/7523676788232374854/screens/node_10346018071680429092",
+      "title": "Admission & Fee Portal",
+      "screenshot": {},
+      "htmlCode": {
+        "name": "projects/7523676788232374854/files/node_10346018071680429092",
+        "mimeType": "text/html"
+      },
+      "width": "1280",
+      "height": "1885",
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "slug": "admissions"
+    },
+    {
+      "name": "projects/7523676788232374854/screens/node_2512727288470281217",
+      "title": "UPSC Exam Hub",
+      "screenshot": {},
+      "htmlCode": {
+        "name": "projects/7523676788232374854/files/node_2512727288470281217",
+        "mimeType": "text/html"
+      },
+      "width": "1280",
+      "height": "1777",
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "slug": "upsc-hub"
+    },
+    {
+      "name": "projects/7523676788232374854/screens/node_1111909398295136773",
+      "title": "Current Affairs & Blog",
+      "screenshot": {},
+      "htmlCode": {
+        "name": "projects/7523676788232374854/files/node_1111909398295136773",
+        "mimeType": "text/html"
+      },
+      "width": "1280",
+      "height": "1866",
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "slug": "current-affairs"
+    }
+  ],
+  "missingScreens": [
+    {
+      "id": "28d99220548449acb3b886f2e8746102",
+      "slug": "course-detail",
+      "error": "Requested entity was not found"
+    },
+    {
+      "id": "44a7fa4ab1ab432fb72d49f75614ed2d",
+      "slug": "centers",
+      "error": "Requested entity was not found"
+    },
+    {
+      "id": "9c5cb2a3afbb4a118320560389bff78f",
+      "slug": "results",
+      "error": "Requested entity was not found"
+    },
+    {
+      "id": "6479481a767640cc96b83e40aeec34ea",
+      "slug": "test-series",
+      "error": "Requested entity was not found"
+    },
+    {
+      "id": "5d9db209a4a54972a21a463dc00591f6",
+      "slug": "contact",
+      "error": "Requested entity was not found"
+    }
+  ]
+}
