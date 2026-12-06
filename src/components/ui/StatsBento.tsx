@@ -1,3 +1,5 @@
+import { MotionReveal, NumberTicker } from "@/components/ui/MotionPrimitives";
+
 export interface StatsBentoPrimaryStat {
   badge?: string;
   value: string;
@@ -56,6 +58,22 @@ const DEFAULT_TERTIARY_STATS: readonly [StatsBentoTertiaryStat, StatsBentoTertia
   },
 ];
 
+/** Render leading numeric stats with NumberTicker while preserving non-numeric headlines. */
+function renderAnimatedMetric(rawValue: string) {
+  const match = rawValue.trim().match(/^(\d[\d,]*)(\+|(?:\s+[A-Za-z]+))?$/);
+  if (!match) {
+    return rawValue;
+  }
+
+  const parsed = Number.parseInt(match[1].replaceAll(",", ""), 10);
+  if (!Number.isFinite(parsed)) {
+    return rawValue;
+  }
+
+  const suffix = match[2] ?? "";
+  return <NumberTicker target={parsed} suffix={suffix} />;
+}
+
 /** Asymmetric 6-column editorial statistics bento for KSG outcomes. */
 export function StatsBento({
   primaryStat,
@@ -71,85 +89,92 @@ export function StatsBento({
   const bars = rawBars.slice(0, 10).map((value) => Math.min(100, Math.max(12, value)));
 
   return (
-    <div className="bento-stats-grid">
-      <article className="bento-stat-anchor">
-        <div className="stack-sm">
-          {primary.badge && (
-            <span className="badge badge-accent">{primary.badge}</span>
-          )}
-          <span className="display-serif tabular-nums bento-anchor-value">
-            {primary.value}
-          </span>
-        </div>
-        <div className="stack-sm" style={{ gap: 6 }}>
-          <strong className="bento-anchor-title">{primary.title}</strong>
-          <p className="bento-anchor-desc">{primary.description}</p>
-        </div>
-      </article>
-
-      <article className="bento-stat-card bento-stat-card--surface-low bento-stat-trend">
-        <div className="stack-sm" style={{ gap: 6 }}>
-          {secondary.eyebrow && (
-            <span className="eyebrow">{secondary.eyebrow}</span>
-          )}
-          <div className="bento-trend-header">
-            <span className="display-serif tabular-nums bento-card-value">
-              {secondary.headline}
+    <MotionReveal>
+      <div className="bento-stats-grid">
+        <article className="bento-stat-anchor">
+          <div className="stack-sm">
+            {primary.badge && (
+              <span className="badge badge-accent">{primary.badge}</span>
+            )}
+            <span className="display-serif tabular-nums bento-anchor-value">
+              {renderAnimatedMetric(primary.value)}
             </span>
-            {secondary.caption && (
-              <span className="mono-meta">{secondary.caption}</span>
+          </div>
+          <div className="stack-sm" style={{ gap: 6 }}>
+            <strong className="bento-anchor-title">{primary.title}</strong>
+            <p className="bento-anchor-desc">{primary.description}</p>
+          </div>
+        </article>
+
+        <article className="bento-stat-card bento-stat-card--surface-low bento-stat-trend">
+          <div className="stack-sm" style={{ gap: 6 }}>
+            {secondary.eyebrow && (
+              <span className="eyebrow">{secondary.eyebrow}</span>
+            )}
+            <div className="bento-trend-header">
+              <span className="display-serif tabular-nums bento-card-value">
+                {renderAnimatedMetric(secondary.headline)}
+              </span>
+              {secondary.caption && (
+                <span className="mono-meta">{secondary.caption}</span>
+              )}
+            </div>
+            <p className="muted-copy" style={{ fontSize: "0.875rem" }}>
+              {secondary.subtitle}
+            </p>
+          </div>
+
+          <div className="bento-stat-bars" aria-hidden="true">
+            {bars.map((heightPct, index) => (
+              <span
+                key={`${index}-${heightPct}`}
+                className={
+                  index >= bars.length - 3
+                    ? "bento-bar bento-bar--accent bento-bar--animated"
+                    : "bento-bar bento-bar--animated"
+                }
+                style={{
+                  height: `${heightPct}%`,
+                  animationDelay: `${index * 45}ms`,
+                }}
+              />
+            ))}
+          </div>
+        </article>
+
+        <article className="bento-stat-card bento-stat-compact">
+          <span className="display-serif tabular-nums bento-compact-value">
+            {renderAnimatedMetric(tertiaryA.value)}
+          </span>
+          <div className="stack-sm" style={{ gap: 4 }}>
+            <strong style={{ fontSize: "0.95rem", color: "var(--color-ink)" }}>
+              {tertiaryA.label}
+            </strong>
+            {tertiaryA.note && (
+              <span className="mono-meta">{tertiaryA.note}</span>
             )}
           </div>
-          <p className="muted-copy" style={{ fontSize: "0.875rem" }}>
-            {secondary.subtitle}
-          </p>
-        </div>
+        </article>
 
-        <div className="bento-stat-bars" aria-hidden="true">
-          {bars.map((heightPct, index) => (
-            <span
-              key={`${index}-${heightPct}`}
-              className={
-                index >= bars.length - 3 ? "bento-bar bento-bar--accent" : "bento-bar"
-              }
-              style={{ height: `${heightPct}%` }}
-            />
-          ))}
-        </div>
-      </article>
-
-      <article className="bento-stat-card bento-stat-compact">
-        <span className="display-serif tabular-nums bento-compact-value">
-          {tertiaryA.value}
-        </span>
-        <div className="stack-sm" style={{ gap: 4 }}>
-          <strong style={{ fontSize: "0.95rem", color: "var(--color-ink)" }}>
-            {tertiaryA.label}
-          </strong>
-          {tertiaryA.note && (
-            <span className="mono-meta">{tertiaryA.note}</span>
-          )}
-        </div>
-      </article>
-
-      <article className="bento-stat-card bento-stat-card--surface-low bento-stat-wide">
-        <div className="bento-wide-top">
-          <span className="bento-circle-badge" aria-hidden="true">
-            {tertiaryB.accent ?? "★"}
-          </span>
-          <span className="display-serif tabular-nums bento-wide-value">
-            {tertiaryB.value}
-          </span>
-        </div>
-        <div className="stack-sm" style={{ gap: 4 }}>
-          <strong style={{ fontSize: "0.95rem", color: "var(--color-ink)" }}>
-            {tertiaryB.label}
-          </strong>
-          {tertiaryB.note && (
-            <span className="mono-meta">{tertiaryB.note}</span>
-          )}
-        </div>
-      </article>
-    </div>
+        <article className="bento-stat-card bento-stat-card--surface-low bento-stat-wide">
+          <div className="bento-wide-top">
+            <span className="bento-circle-badge" aria-hidden="true">
+              {tertiaryB.accent ?? "★"}
+            </span>
+            <span className="display-serif tabular-nums bento-wide-value">
+              {renderAnimatedMetric(tertiaryB.value)}
+            </span>
+          </div>
+          <div className="stack-sm" style={{ gap: 4 }}>
+            <strong style={{ fontSize: "0.95rem", color: "var(--color-ink)" }}>
+              {tertiaryB.label}
+            </strong>
+            {tertiaryB.note && (
+              <span className="mono-meta">{tertiaryB.note}</span>
+            )}
+          </div>
+        </article>
+      </div>
+    </MotionReveal>
   );
 }

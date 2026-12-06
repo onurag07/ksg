@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
+import { MotionReveal } from "@/components/ui/MotionPrimitives";
 import { ButtonLink, SectionHeader } from "@/components/ui/Primitives";
 import { StatsBento } from "@/components/ui/StatsBento";
 import type {
@@ -61,16 +62,22 @@ export function HomeHeroSection() {
         <div className="hero-collage-grid">
           <div className="stack-lg" style={{ minWidth: 0, justifyContent: "space-between" }}>
             <div className="stack-md">
-              <span className="badge badge-accent">
-                Admissions Open · UPSC Classroom &amp; KOL Online
+              <span className="badge badge-accent hero-stagger-1" style={{ gap: 8 }}>
+                <span className="live-pulse-dot" aria-hidden="true" />
+                <span>Admissions Open · UPSC Classroom &amp; KOL Online</span>
               </span>
-              <h1 className="hero-title">IAS Coaching for UPSC Civil Services Preparation</h1>
-              <p className="muted-copy" style={{ fontSize: "1.0625rem", maxWidth: "60ch" }}>
+              <h1 className="hero-title hero-stagger-2">
+                IAS Coaching for UPSC Civil Services Preparation
+              </h1>
+              <p
+                className="muted-copy hero-stagger-3"
+                style={{ fontSize: "1.0625rem", maxWidth: "60ch" }}
+              >
                 Prepare for the UPSC Civil Services Examination with KSG India (Khan Study Group)
                 through a structured, result-oriented learning framework under the mentorship of
                 Dr. A.R. Khan.
               </p>
-              <div className="row-wrap" style={{ paddingTop: 4 }}>
+              <div className="row-wrap hero-stagger-4" style={{ paddingTop: 4 }}>
                 <ButtonLink href="/courses" variant="primary">
                   Explore Courses
                 </ButtonLink>
@@ -81,6 +88,7 @@ export function HomeHeroSection() {
             </div>
 
             <div
+              className="hero-stagger-4"
               style={{
                 borderTop: "1px solid var(--color-outline-variant)",
                 paddingTop: 16,
@@ -109,7 +117,7 @@ export function HomeHeroSection() {
           <div className="hero-collage-stage">
             <aside
               aria-label="Founder ethos and academy overview"
-              className="card hero-collage-primary"
+              className="card hero-collage-primary hero-stagger-2"
             >
               <div className="stack-md">
                 <span
@@ -183,7 +191,7 @@ export function HomeHeroSection() {
               </div>
             </aside>
 
-            <div className="hero-collage-inset">
+            <div className="hero-collage-inset hero-stagger-4">
               <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
                 <Image
                   src="/images/2026/h-1.png"
@@ -284,74 +292,76 @@ export function HomeProgramsSection({ courses }: { courses: CourseProgram[] }) {
           </ButtonLink>
         </div>
 
-        <div className="grid-2">
-          {featured.map((course) => (
-            <article
-              key={course.slug}
-              className="card card-interactive"
-              style={{ justifyContent: "space-between" }}
-            >
-              <div className="stack-sm">
-                <div className="row-wrap" style={{ justifyContent: "space-between" }}>
-                  <span className="badge badge-accent">{course.code}</span>
-                  <span className="mono-meta" style={{ textTransform: "uppercase" }}>
-                    {course.format} · {course.medium === "bilingual" ? "EN / हिन्दी" : course.medium}
-                  </span>
+        <MotionReveal>
+          <div className="grid-2">
+            {featured.map((course) => (
+              <article
+                key={course.slug}
+                className="card card-interactive"
+                style={{ justifyContent: "space-between" }}
+              >
+                <div className="stack-sm">
+                  <div className="row-wrap" style={{ justifyContent: "space-between" }}>
+                    <span className="badge badge-accent">{course.code}</span>
+                    <span className="mono-meta" style={{ textTransform: "uppercase" }}>
+                      {course.format} · {course.medium === "bilingual" ? "EN / हिन्दी" : course.medium}
+                    </span>
+                  </div>
+                  <h3 style={{ fontSize: "1.2rem" }}>{course.title}</h3>
+                  <p className="mono-meta">{course.titleHi}</p>
+                  <p className="muted-copy">{course.summary}</p>
                 </div>
-                <h3 style={{ fontSize: "1.2rem" }}>{course.title}</h3>
-                <p className="mono-meta">{course.titleHi}</p>
-                <p className="muted-copy">{course.summary}</p>
-              </div>
 
-              <div className="stack-sm">
-                <ul
-                  className="stack-sm"
-                  style={{ listStyle: "none", margin: 0, padding: 0, fontSize: "0.875rem" }}
-                >
-                  {course.highlights.slice(0, 2).map((point) => (
-                    <li
-                      key={point}
-                      style={{ display: "flex", alignItems: "flex-start", gap: 8 }}
-                    >
-                      <CheckIcon
-                        size={16}
-                        style={{ color: "var(--color-primary)", marginTop: 3, flexShrink: 0 }}
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="stack-sm">
+                  <ul
+                    className="stack-sm"
+                    style={{ listStyle: "none", margin: 0, padding: 0, fontSize: "0.875rem" }}
+                  >
+                    {course.highlights.slice(0, 2).map((point) => (
+                      <li
+                        key={point}
+                        style={{ display: "flex", alignItems: "flex-start", gap: 8 }}
+                      >
+                        <CheckIcon
+                          size={16}
+                          style={{ color: "var(--color-primary)", marginTop: 3, flexShrink: 0 }}
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <div
-                  className="row-wrap"
-                  style={{
-                    justifyContent: "space-between",
-                    borderTop: "1px solid var(--color-outline-variant)",
-                    paddingTop: 12,
-                    marginTop: 4,
-                  }}
-                >
-                  <span className="mono-meta tabular-nums">
-                    {course.durationMonths} Mo · Next Batch {course.nextBatchDate}
-                  </span>
-                  <Link
-                    href={`/courses/${course.slug}`}
+                  <div
+                    className="row-wrap"
                     style={{
-                      fontWeight: 600,
-                      fontSize: "0.875rem",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
+                      justifyContent: "space-between",
+                      borderTop: "1px solid var(--color-outline-variant)",
+                      paddingTop: 12,
+                      marginTop: 4,
                     }}
                   >
-                    <span>Program Details</span>
-                    <ArrowRightIcon size={15} />
-                  </Link>
+                    <span className="mono-meta tabular-nums">
+                      {course.durationMonths} Mo · Next Batch {course.nextBatchDate}
+                    </span>
+                    <Link
+                      href={`/courses/${course.slug}`}
+                      style={{
+                        fontWeight: 600,
+                        fontSize: "0.875rem",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                      }}
+                    >
+                      <span>Program Details</span>
+                      <ArrowRightIcon size={15} />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+        </MotionReveal>
 
         <div
           className="card"
@@ -411,52 +421,56 @@ export function HomeMethodologySection() {
           </ButtonLink>
         </div>
 
-        <div className="grid-2">
-          {METHODOLOGY_PILLARS.map((pillar) => (
-            <article key={pillar.code} className="card">
-              <span className="badge">{pillar.code}</span>
-              <h3 style={{ fontSize: "1.1rem" }}>{pillar.title}</h3>
-              <p className="muted-copy">{pillar.body}</p>
-            </article>
-          ))}
-        </div>
+        <MotionReveal>
+          <div className="grid-2">
+            {METHODOLOGY_PILLARS.map((pillar) => (
+              <article key={pillar.code} className="card">
+                <span className="badge">{pillar.code}</span>
+                <h3 style={{ fontSize: "1.1rem" }}>{pillar.title}</h3>
+                <p className="muted-copy">{pillar.body}</p>
+              </article>
+            ))}
+          </div>
+        </MotionReveal>
 
-        <div className="grid-2">
-          <figure className="card discipline-card">
-            <Image
-              src="/images/2026/h-2.png"
-              alt="KSG India UPSC Classroom Pedagogy and Mentorship Highlights"
-              width={210}
-              height={242}
-              sizes="(max-width: 640px) 210px, 210px"
-              className="discipline-media"
-            />
-            <div className="stack-sm">
-              <span className="badge">PEDAGOGY</span>
-              <h3 style={{ fontSize: "1.05rem" }}>Classroom Pedagogy &amp; Mentorship</h3>
-              <figcaption className="muted-copy">
-                Integrated Prelims-cum-Mains classroom framework &amp; answer evaluation rhythm
-              </figcaption>
-            </div>
-          </figure>
-          <figure className="card discipline-card">
-            <Image
-              src="/images/2026/h-3.png"
-              alt="KSG India UPSC CSE Toppers and Academic Excellence Highlights"
-              width={210}
-              height={242}
-              sizes="(max-width: 640px) 210px, 210px"
-              className="discipline-media"
-            />
-            <div className="stack-sm">
-              <span className="badge badge-accent">RESULTS</span>
-              <h3 style={{ fontSize: "1.05rem" }}>Top-10 All India Rank Holders</h3>
-              <figcaption className="muted-copy">
-                Consistent top-10 All India Ranks mentored across Foundation, PMP &amp; Interview panels
-              </figcaption>
-            </div>
-          </figure>
-        </div>
+        <MotionReveal delayMs={80}>
+          <div className="grid-2">
+            <figure className="card discipline-card">
+              <Image
+                src="/images/2026/h-2.png"
+                alt="KSG India UPSC Classroom Pedagogy and Mentorship Highlights"
+                width={210}
+                height={242}
+                sizes="(max-width: 640px) 210px, 210px"
+                className="discipline-media"
+              />
+              <div className="stack-sm">
+                <span className="badge">PEDAGOGY</span>
+                <h3 style={{ fontSize: "1.05rem" }}>Classroom Pedagogy &amp; Mentorship</h3>
+                <figcaption className="muted-copy">
+                  Integrated Prelims-cum-Mains classroom framework &amp; answer evaluation rhythm
+                </figcaption>
+              </div>
+            </figure>
+            <figure className="card discipline-card">
+              <Image
+                src="/images/2026/h-3.png"
+                alt="KSG India UPSC CSE Toppers and Academic Excellence Highlights"
+                width={210}
+                height={242}
+                sizes="(max-width: 640px) 210px, 210px"
+                className="discipline-media"
+              />
+              <div className="stack-sm">
+                <span className="badge badge-accent">RESULTS</span>
+                <h3 style={{ fontSize: "1.05rem" }}>Top-10 All India Rank Holders</h3>
+                <figcaption className="muted-copy">
+                  Consistent top-10 All India Ranks mentored across Foundation, PMP &amp; Interview panels
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </MotionReveal>
       </div>
     </section>
   );
@@ -490,29 +504,31 @@ export function HomeToppersSection({ toppers }: { toppers: TopperResult[] }) {
           </ButtonLink>
         </div>
 
-        <div className="grid-2">
-          {spotlight.map((topper) => (
-            <article
-              key={topper.id}
-              className="card"
-              style={{ justifyContent: "space-between" }}
-            >
-              <div className="stack-sm">
-                <div className="row-wrap" style={{ justifyContent: "space-between" }}>
-                  <span className="badge badge-accent tabular-nums">AIR {topper.rank}</span>
-                  <span className="mono-meta tabular-nums">UPSC CSE {topper.year}</span>
+        <MotionReveal>
+          <div className="grid-2">
+            {spotlight.map((topper) => (
+              <article
+                key={topper.id}
+                className="card"
+                style={{ justifyContent: "space-between" }}
+              >
+                <div className="stack-sm">
+                  <div className="row-wrap" style={{ justifyContent: "space-between" }}>
+                    <span className="badge badge-accent tabular-nums">AIR {topper.rank}</span>
+                    <span className="mono-meta tabular-nums">UPSC CSE {topper.year}</span>
+                  </div>
+                  <h3 style={{ fontSize: "1.15rem" }}>{topper.name}</h3>
+                  <p className="mono-meta">
+                    {topper.program} · Optional: {topper.optionalSubject}
+                  </p>
                 </div>
-                <h3 style={{ fontSize: "1.15rem" }}>{topper.name}</h3>
-                <p className="mono-meta">
-                  {topper.program} · Optional: {topper.optionalSubject}
-                </p>
-              </div>
-              <blockquote style={{ margin: 0 }}>
-                <p className="muted-copy">&ldquo;{topper.quote}&rdquo;</p>
-              </blockquote>
-            </article>
-          ))}
-        </div>
+                <blockquote style={{ margin: 0 }}>
+                  <p className="muted-copy">&ldquo;{topper.quote}&rdquo;</p>
+                </blockquote>
+              </article>
+            ))}
+          </div>
+        </MotionReveal>
       </div>
     </section>
   );
@@ -544,19 +560,21 @@ export function HomeCurrentAffairsSection({ briefs }: { briefs: CurrentAffairsBr
           </ButtonLink>
         </div>
 
-        <div className="grid-2">
-          {briefs.slice(0, 4).map((brief) => (
-            <article key={brief.id} className="card">
-              <div className="row-wrap" style={{ justifyContent: "space-between" }}>
-                <span className="badge">{brief.gsPaper}</span>
-                <span className="mono-meta tabular-nums">{brief.publishedDate}</span>
-              </div>
-              <h3 style={{ fontSize: "1.1rem" }}>{brief.title}</h3>
-              <p className="mono-meta">{brief.titleHi}</p>
-              <p className="muted-copy">{brief.summary}</p>
-            </article>
-          ))}
-        </div>
+        <MotionReveal>
+          <div className="grid-2">
+            {briefs.slice(0, 4).map((brief) => (
+              <article key={brief.id} className="card">
+                <div className="row-wrap" style={{ justifyContent: "space-between" }}>
+                  <span className="badge">{brief.gsPaper}</span>
+                  <span className="mono-meta tabular-nums">{brief.publishedDate}</span>
+                </div>
+                <h3 style={{ fontSize: "1.1rem" }}>{brief.title}</h3>
+                <p className="mono-meta">{brief.titleHi}</p>
+                <p className="muted-copy">{brief.summary}</p>
+              </article>
+            ))}
+          </div>
+        </MotionReveal>
       </div>
     </section>
   );
@@ -568,62 +586,64 @@ export function HomeCounselingStrip({ centers }: { centers: CenterLocation[] }) 
   return (
     <section className="section" aria-labelledby="home-counseling-heading">
       <div className="container">
-        <div
-          className="card"
-          style={{
-            background: "var(--color-primary)",
-            color: "var(--color-on-primary)",
-            borderColor: "var(--color-primary)",
-            padding: 32,
-          }}
-        >
+        <MotionReveal>
           <div
+            className="card"
             style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 24,
+              background: "var(--color-primary)",
+              color: "var(--color-on-primary)",
+              borderColor: "var(--color-primary)",
+              padding: 32,
             }}
           >
-            <div className="stack-sm" style={{ flex: "1.4 1 300px", minWidth: 0 }}>
-              <span
-                className="mono-meta"
-                style={{
-                  color: "var(--color-primary-inverse)",
-                  fontWeight: 600,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                }}
-              >
-                ACADEMIC COUNSELING &amp; CAMPUSES
-              </span>
-              <h2 id="home-counseling-heading" style={{ color: "var(--color-on-primary)" }}>
-                Map Your UPSC 2027–2028 Roadmap with a KSG Mentor
-              </h2>
-              <p style={{ color: "var(--color-primary-inverse)", maxWidth: "60ch" }}>
-                Visit our campuses across {cities.join(", ")} or join KSG Online Learning (KOL).
-                Central Helpline:{" "}
-                <strong className="tabular-nums" style={{ color: "var(--color-on-primary)" }}>
-                  9654376543
-                </strong>
-                .
-              </p>
-            </div>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 24,
+              }}
+            >
+              <div className="stack-sm" style={{ flex: "1.4 1 300px", minWidth: 0 }}>
+                <span
+                  className="mono-meta"
+                  style={{
+                    color: "var(--color-primary-inverse)",
+                    fontWeight: 600,
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  ACADEMIC COUNSELING &amp; CAMPUSES
+                </span>
+                <h2 id="home-counseling-heading" style={{ color: "var(--color-on-primary)" }}>
+                  Map Your UPSC 2027–2028 Roadmap with a KSG Mentor
+                </h2>
+                <p style={{ color: "var(--color-primary-inverse)", maxWidth: "60ch" }}>
+                  Visit our campuses across {cities.join(", ")} or join KSG Online Learning (KOL).
+                  Central Helpline:{" "}
+                  <strong className="tabular-nums" style={{ color: "var(--color-on-primary)" }}>
+                    9654376543
+                  </strong>
+                  .
+                </p>
+              </div>
 
-            <div className="row-wrap" style={{ minWidth: 0, maxWidth: "100%" }}>
-              <ButtonLink href="/contact" variant="accent">
-                Book Free Counseling
-              </ButtonLink>
-              <ButtonLink href="/admissions" variant="secondary">
-                Admissions &amp; Fees
-              </ButtonLink>
-              <ButtonLink href="/centers" variant="secondary">
-                View Campuses
-              </ButtonLink>
+              <div className="row-wrap" style={{ minWidth: 0, maxWidth: "100%" }}>
+                <ButtonLink href="/contact" variant="accent">
+                  Book Free Counseling
+                </ButtonLink>
+                <ButtonLink href="/admissions" variant="secondary">
+                  Admissions &amp; Fees
+                </ButtonLink>
+                <ButtonLink href="/centers" variant="secondary">
+                  View Campuses
+                </ButtonLink>
+              </div>
             </div>
           </div>
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );

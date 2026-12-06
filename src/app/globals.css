@@ -171,6 +171,7 @@ a { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-
 .nav-dropdown:focus-within:not([data-dismissed="true"]) .nav-dropdown-panel,
 .nav-dropdown[data-open="true"] .nav-dropdown-panel {
   display: flex;
+  animation: dropdownReveal 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .nav-dropdown-link {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -190,6 +191,7 @@ a { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-
   padding-block: 16px;
   max-height: calc(100vh - 72px);
   overflow-y: auto;
+  animation: mobileNavReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .mobile-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .mobile-nav-link {
@@ -288,7 +290,10 @@ a { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 44px; padding: 10px 18px; border-radius: var(--radius);
   font-size: 0.875rem; font-weight: 600; text-decoration: none; cursor: pointer;
-  border: 1px solid transparent; transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  border: 1px solid transparent; transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+.btn:active {
+  transform: scale(0.985);
 }
 .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
   outline: 2px solid var(--color-primary); outline-offset: 2px;
@@ -524,6 +529,13 @@ a { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-
 .bento-bar--accent {
   background: var(--color-secondary);
 }
+.bento-bar--animated {
+  transform-origin: bottom;
+  animation: barScaleUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.motion-reveal:not(.motion-reveal--active) .bento-bar--animated {
+  animation: none;
+}
 @media (min-width: 769px) {
   .bento-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -693,8 +705,68 @@ a { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-
   gap: 18px;
   box-shadow: 0 14px 32px -18px rgba(0, 35, 111, 0.16);
 }
+.split-tab-panel:not([hidden]) {
+  animation: tabPanelEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 .split-tab-panel[hidden] {
   display: none;
+}
+.split-tab-panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.split-showcase-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.split-showcase-controls {
+  display: flex;
+  justify-content: flex-end;
+}
+.split-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+.split-cycle-btn:hover,
+.split-cycle-btn:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--color-surface-low);
+  color: var(--color-primary);
+}
+.split-tab-progress {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(0, 35, 111, 0.12);
+  overflow: hidden;
+}
+.split-tab-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-primary);
+  transform-origin: left center;
+  animation: tabProgressFill 6000ms linear forwards;
+}
+.split-tab-progress-fill--paused {
+  animation-play-state: paused;
 }
 .split-tab-panel-title {
   font-family: var(--font-display), Georgia, serif;
@@ -745,6 +817,9 @@ a { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-
 }
 .accordion-summary::-webkit-details-marker { display: none; }
 .accordion-body { padding: 0 20px 18px; color: var(--color-ink-muted); font-size: 0.9375rem; }
+.accordion-item[open] .accordion-body {
+  animation: accordionReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 .form-field { display: flex; flex-direction: column; gap: 6px; }
 .form-label { font-size: 0.8125rem; font-weight: 600; color: var(--color-ink); }
@@ -838,4 +913,160 @@ a { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-
 @media (max-width: 480px) {
   .brand-text span { display: none; }
   .header-actions .btn-accent { padding: 8px 12px; font-size: 0.8125rem; }
+}
+
+/* Motion & 21st.dev-inspired micro-interactions */
+@keyframes heroBlurUp {
+  from {
+    opacity: 0.01;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-stagger-1,
+.hero-stagger-2,
+.hero-stagger-3,
+.hero-stagger-4 {
+  animation: heroBlurUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-stagger-1 { animation-delay: 0ms; }
+.hero-stagger-2 { animation-delay: 80ms; }
+.hero-stagger-3 { animation-delay: 160ms; }
+.hero-stagger-4 { animation-delay: 240ms; }
+
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(144, 77, 0, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(144, 77, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(144, 77, 0, 0);
+  }
+}
+
+.live-pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-secondary);
+  flex-shrink: 0;
+  animation: livePulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes revealSlideUp {
+  from {
+    opacity: 0.85;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-reveal {
+  opacity: 1;
+}
+.motion-reveal--active {
+  animation: revealSlideUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes barScaleUp {
+  from {
+    transform: scaleY(0.18);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tabPanelEnter {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tabProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dropdownReveal {
+  from {
+    opacity: 0.2;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mobileNavReveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes accordionReveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
+  .live-pulse-dot,
+  .motion-reveal,
+  .motion-reveal--active,
+  .bento-bar--animated,
+  .split-tab-panel,
+  .split-tab-progress-fill,
+  .nav-dropdown-panel,
+  .mobile-nav,
+  .accordion-item[open] .accordion-body {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  .btn,
+  .btn:active,
+  .card-interactive,
+  .track-pill {
+    transition: none !important;
+    transform: none !important;
+  }
 }
