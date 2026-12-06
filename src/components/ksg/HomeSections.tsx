@@ -644,7 +644,7 @@ export function HomeCounselingStrip({ centers }: { centers: CenterLocation[] }) 
               </p>
             </div>
 
-            <div className="row-wrap" style={{ flexShrink: 0 }}>
+            <div className="row-wrap" style={{ minWidth: 0, maxWidth: "100%" }}>
               <ButtonLink href="/contact" variant="accent">
                 Book Free Counseling
               </ButtonLink>

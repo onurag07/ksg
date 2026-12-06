@@ -158,3 +158,19 @@ vite.config.ts.timestamp-*
 
 # Agent logs
 .agents/logs/
+
+# Next.js generated entry types
+next-env.d.ts
+
+# Vercel deployment metadata
+.vercel
+
+# Playwright artifacts and reports
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# OS artifacts
+.DS_Store
+Thumbs.db

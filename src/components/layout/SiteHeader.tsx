@@ -76,14 +76,6 @@ const NAV_SECTIONS: readonly NavSection[] = [
       { href: "/blog", label: "KSG Blog" },
     ],
   },
-  {
-    id: "students-login",
-    label: "Students\u2019 Login",
-    items: [
-      { href: "https://ksglive.com/", label: "KSG Live Portal", external: true },
-      { href: "https://2023.ksglive.com/", label: "KSG Live 2023 Archive", external: true },
-    ],
-  },
 ] as const;
 
 export function SiteHeader() {
