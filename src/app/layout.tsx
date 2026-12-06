@@ -30,6 +30,10 @@ export const metadata: Metadata = {
   },
   description:
     "Khan Study Group (KSG India) UPSC Civil Services coaching: GS Foundation & CSAT, Advance Foundation (AFC), KSG Online Learning (KOL), PMP Mentorship, AWSDP+, and multi-city centers.",
+  icons: {
+    icon: "/images/icons/favicon.png",
+    shortcut: "/images/icons/favicon.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
 import { ButtonLink, SectionHeader, StatGrid } from "@/components/ui/Primitives";
@@ -7,6 +8,27 @@ import type {
   CurrentAffairsBrief,
   TopperResult,
 } from "@/lib/ksg/schemas";
+
+const VISUAL_PILLARS = [
+  {
+    src: "/images/2026/icon-1.jpg",
+    alt: "KSG India Structured GS and CSAT Foundation icon",
+    title: "Structured GS & CSAT",
+    note: "Concept-first progression from NCERT NEEV to UPSC Prelims and Mains integration.",
+  },
+  {
+    src: "/images/2026/icon-2.jpg",
+    alt: "KSG India AWSDP+ Daily Answer Writing icon",
+    title: "AWSDP+ Daily Answer Writing",
+    note: "Daily timed writing drills with 48-hour line-by-line mentor evaluation.",
+  },
+  {
+    src: "/images/2026/icon-3.jpg",
+    alt: "KSG India Personalized Mentorship Programme icon",
+    title: "1-on-1 PMP Mentorship",
+    note: "Dedicated mentor check-ins, Prelims recalibration, and Interview board panels.",
+  },
+] as const;
 
 const HERO_STATS = [
   {
@@ -153,28 +175,15 @@ export function HomeHeroSection() {
                 >
                   Founder&rsquo;s Ethos · Est. 2008
                 </span>
-                <svg
-                  width="36"
-                  height="36"
-                  viewBox="0 0 36 36"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <rect
-                    x="1"
-                    y="1"
-                    width="34"
-                    height="34"
-                    rx="4"
-                    stroke="#b6c4ff"
-                    strokeWidth="1.5"
+                <div style={{ width: 104, flexShrink: 0 }}>
+                  <Image
+                    src="/images/2026/h-1.png"
+                    alt="KSG India UPSC Civil Services Legacy Crest"
+                    width={300}
+                    height={150}
+                    className="responsive-img"
                   />
-                  <path
-                    d="M10 25V11h3v6l5.5-6h3.8l-6.1 6.6L22.6 25h-3.9l-4.7-5.5-1 1.1V25h-3Z"
-                    fill="#ffffff"
-                  />
-                  <circle cx="26.5" cy="12" r="2.5" fill="#d97707" />
-                </svg>
+                </div>
               </div>
 
               <blockquote style={{ margin: 0 }}>
@@ -199,12 +208,26 @@ export function HomeHeroSection() {
                 paddingTop: 16,
               }}
             >
-              <strong style={{ color: "var(--color-on-primary)", fontSize: "0.95rem" }}>
-                Dr. A.R. Khan
-              </strong>
-              <span style={{ color: "var(--color-primary-inverse)", fontSize: "0.875rem" }}>
-                Founder &amp; Chief Mentor · Lead Faculty for General Studies &amp; PMP
-              </span>
+              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <div style={{ width: 72, flexShrink: 0 }}>
+                  <Image
+                    src="/images/site/dr-khan-in.jpg"
+                    alt="Dr. A.R. Khan, Founder and Chief Mentor of KSG India"
+                    width={500}
+                    height={500}
+                    priority
+                    className="responsive-img"
+                  />
+                </div>
+                <div className="stack-sm" style={{ gap: 4, minWidth: 0 }}>
+                  <strong style={{ color: "var(--color-on-primary)", fontSize: "0.95rem" }}>
+                    Dr. A.R. Khan
+                  </strong>
+                  <span style={{ color: "var(--color-primary-inverse)", fontSize: "0.875rem" }}>
+                    Founder &amp; Chief Mentor · Lead Faculty for General Studies &amp; PMP
+                  </span>
+                </div>
+              </div>
               <div style={{ paddingTop: 6 }}>
                 <Link
                   href="/about"
@@ -238,6 +261,31 @@ export function HomeStatsSection() {
           <h2 id="home-stats-heading">Measurable Outcomes Across Every Stage of UPSC CSE</h2>
         </div>
         <StatGrid stats={HERO_STATS} />
+        <div className="grid-3">
+          {VISUAL_PILLARS.map((item) => (
+            <div
+              key={item.src}
+              className="card"
+              style={{ flexDirection: "row", alignItems: "center", gap: 14 }}
+            >
+              <div style={{ width: 56, flexShrink: 0 }}>
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  width={100}
+                  height={120}
+                  className="responsive-img"
+                />
+              </div>
+              <div className="stack-sm" style={{ gap: 4, minWidth: 0 }}>
+                <h3 style={{ fontSize: "1rem" }}>{item.title}</h3>
+                <p className="muted-copy" style={{ fontSize: "0.875rem" }}>
+                  {item.note}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -404,6 +452,33 @@ export function HomeMethodologySection() {
               <p className="muted-copy">{pillar.body}</p>
             </article>
           ))}
+        </div>
+
+        <div className="grid-2">
+          <figure className="card" style={{ margin: 0 }}>
+            <Image
+              src="/images/2026/h-2.png"
+              alt="KSG India UPSC Classroom Pedagogy and Mentorship Highlights"
+              width={900}
+              height={1035}
+              className="responsive-img"
+            />
+            <figcaption className="mono-meta">
+              Integrated Prelims-cum-Mains classroom framework &amp; answer evaluation rhythm
+            </figcaption>
+          </figure>
+          <figure className="card" style={{ margin: 0 }}>
+            <Image
+              src="/images/2026/h-3.png"
+              alt="KSG India UPSC CSE Toppers and Academic Excellence Highlights"
+              width={900}
+              height={1035}
+              className="responsive-img"
+            />
+            <figcaption className="mono-meta">
+              Consistent top-10 All India Ranks mentored across Foundation, PMP &amp; Interview panels
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
