@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AccordionGroup, type AccordionItemData } from "@/components/ui/AccordionGroup";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
 import { Breadcrumbs, ButtonLink, SectionHeader } from "@/components/ui/Primitives";
+import { StatsBento } from "@/components/ui/StatsBento";
 import { filterCenters } from "@/lib/ksg/queries";
 
 export const metadata: Metadata = {
@@ -164,7 +165,49 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section-alt" aria-label="Academic philosophy and key features">
+      <section className="section section-alt" aria-label="Academy outcomes and track record">
+        <div className="container stack-lg">
+          <SectionHeader
+            eyebrow="ACADEMY OUTCOMES · EST. 2008"
+            title="Consistent UPSC Civil Services Outcomes Since 2008"
+            subtitle="Anchored by Dr. A.R. Khan's General Studies mentorship across offline classrooms and KSG Online Learning."
+          />
+          <StatsBento
+            primaryStat={{
+              badge: "KSG Academic Legacy · Est. 2008",
+              value: "2,400+",
+              title: "UPSC Civil Services Selections",
+              description:
+                "Aspirants guided from NCERT foundations through Mains AWSDP+ evaluation and Personality Test boards.",
+            }}
+            secondaryStat={{
+              eyebrow: "All-India Top GS Marks",
+              headline: "Multiple AIR 1",
+              subtitle: "Ishita Kishore · Shruti Sharma · Tina Dabi",
+              caption: "3x All India Highest GS Score in 5 Years",
+            }}
+            tertiaryStats={[
+              {
+                value: "18 Years",
+                label: "Mentorship Since 2008",
+                note: "Direct academic supervision by Dr. A.R. Khan",
+              },
+              {
+                value: "8 City Campuses + KOL",
+                label: "Offline & Live Hybrid",
+                note: "Unified bilingual EN / हिन्दी standards",
+                accent: "★",
+              },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section
+        className="section"
+        style={{ background: "var(--color-surface)" }}
+        aria-label="Academic philosophy and key features"
+      >
         <div className="container stack-lg">
           <SectionHeader
             eyebrow="TEACHING PHILOSOPHY"
@@ -217,7 +260,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section" aria-label="KSG academic pillars">
+      <section className="section section-alt" aria-label="KSG academic pillars">
         <div className="container stack-lg">
           <SectionHeader
             eyebrow="FIVE ACADEMIC PILLARS"
@@ -228,7 +271,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section-alt" aria-label="KSG multi-city campuses">
+      <section
+        className="section"
+        style={{ background: "var(--color-surface)" }}
+        aria-label="KSG multi-city campuses"
+      >
         <div className="container stack-lg">
           <div
             style={{

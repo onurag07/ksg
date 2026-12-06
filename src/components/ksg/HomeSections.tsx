@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
-import { ButtonLink, SectionHeader, StatGrid } from "@/components/ui/Primitives";
+import { ButtonLink, SectionHeader } from "@/components/ui/Primitives";
+import { StatsBento } from "@/components/ui/StatsBento";
 import type {
   CenterLocation,
   CourseProgram,
@@ -30,29 +31,6 @@ const VISUAL_PILLARS = [
   },
 ] as const;
 
-const HERO_STATS = [
-  {
-    value: "2,400+",
-    label: "Selections",
-    note: "UPSC Civil Services Since 2008",
-  },
-  {
-    value: "Multiple AIR 1",
-    label: "Top Ranks",
-    note: "Ishita Kishore · Shruti Sharma · Tina Dabi",
-  },
-  {
-    value: "18 Years",
-    label: "Mentorship",
-    note: "Academic Stewardship of Dr. A.R. Khan",
-  },
-  {
-    value: "8 City Campuses + KOL",
-    label: "Pan-India Reach",
-    note: "Offline Centers & Live Hybrid Learning",
-  },
-];
-
 const METHODOLOGY_PILLARS = [
   {
     code: "01",
@@ -78,29 +56,15 @@ const METHODOLOGY_PILLARS = [
 
 export function HomeHeroSection() {
   return (
-    <section className="section" style={{ background: "var(--color-surface)" }}>
+    <section className="section hero-editorial">
       <div className="container">
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "32px",
-            alignItems: "stretch",
-          }}
-        >
-          <div
-            className="stack-lg"
-            style={{
-              flex: "1.4 1 320px",
-              minWidth: 0,
-              justifyContent: "space-between",
-            }}
-          >
+        <div className="hero-collage-grid">
+          <div className="stack-lg" style={{ minWidth: 0, justifyContent: "space-between" }}>
             <div className="stack-md">
               <span className="badge badge-accent">
                 Admissions Open · UPSC Classroom &amp; KOL Online
               </span>
-              <h1>IAS Coaching for UPSC Civil Services Preparation</h1>
+              <h1 className="hero-title">IAS Coaching for UPSC Civil Services Preparation</h1>
               <p className="muted-copy" style={{ fontSize: "1.0625rem", maxWidth: "60ch" }}>
                 Prepare for the UPSC Civil Services Examination with KSG India (Khan Study Group)
                 through a structured, result-oriented learning framework under the mentorship of
@@ -126,44 +90,28 @@ export function HomeHeroSection() {
                 DIRECT PREPARATION TRACKS
               </p>
               <div className="row-wrap" style={{ gap: 8 }}>
-                <Link href="/courses/gs-foundation" className="btn btn-secondary">
+                <Link href="/courses/gs-foundation" className="track-pill">
                   GS Foundation &amp; CSAT
                 </Link>
-                <Link href="/courses/kol-online" className="btn btn-secondary">
+                <Link href="/courses/kol-online" className="track-pill">
                   KSG Online (KOL)
                 </Link>
-                <Link href="/courses/pmp-mentorship" className="btn btn-secondary">
+                <Link href="/courses/pmp-mentorship" className="track-pill">
                   PMP Mentorship
                 </Link>
-                <Link href="/test-series" className="btn btn-secondary">
+                <Link href="/test-series" className="track-pill">
                   AWSDP+ &amp; Test Series
                 </Link>
               </div>
             </div>
           </div>
 
-          <aside
-            aria-label="Founder ethos and academy overview"
-            className="card"
-            style={{
-              flex: "1 1 280px",
-              minWidth: 0,
-              background: "var(--color-primary)",
-              color: "var(--color-on-primary)",
-              borderColor: "var(--color-primary)",
-              justifyContent: "space-between",
-              gap: 20,
-            }}
-          >
-            <div className="stack-md">
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 12,
-                }}
-              >
+          <div className="hero-collage-stage">
+            <aside
+              aria-label="Founder ethos and academy overview"
+              className="card hero-collage-primary"
+            >
+              <div className="stack-md">
                 <span
                   className="mono-meta"
                   style={{
@@ -175,77 +123,96 @@ export function HomeHeroSection() {
                 >
                   Founder&rsquo;s Ethos · Est. 2008
                 </span>
-                <div style={{ width: 104, flexShrink: 0 }}>
-                  <Image
-                    src="/images/2026/h-1.png"
-                    alt="KSG India UPSC Civil Services Legacy Crest"
-                    width={300}
-                    height={150}
-                    className="responsive-img"
-                  />
-                </div>
+
+                <blockquote style={{ margin: 0 }}>
+                  <p
+                    className="display-serif"
+                    style={{
+                      fontSize: "1.375rem",
+                      lineHeight: 1.35,
+                      color: "var(--color-on-primary)",
+                    }}
+                  >
+                    &ldquo;It pays to study with specialists... we are a hardworking team, those
+                    who are willing to work hard should join us.&rdquo;
+                  </p>
+                </blockquote>
               </div>
 
-              <blockquote style={{ margin: 0 }}>
-                <p
-                  className="display-serif"
-                  style={{
-                    fontSize: "1.375rem",
-                    lineHeight: 1.35,
-                    color: "var(--color-on-primary)",
-                  }}
-                >
-                  &ldquo;It pays to study with specialists... we are a hardworking team, those who
-                  are willing to work hard should join us.&rdquo;
-                </p>
-              </blockquote>
-            </div>
-
-            <div
-              className="stack-sm"
-              style={{
-                borderTop: "1px solid rgba(182, 196, 255, 0.28)",
-                paddingTop: 16,
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <div style={{ width: 72, flexShrink: 0 }}>
+              <div
+                className="stack-sm"
+                style={{
+                  borderTop: "1px solid rgba(182, 196, 255, 0.28)",
+                  paddingTop: 16,
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                   <Image
                     src="/images/site/dr-khan-in.jpg"
                     alt="Dr. A.R. Khan, Founder and Chief Mentor of KSG India"
-                    width={500}
-                    height={500}
+                    width={80}
+                    height={80}
                     priority
-                    className="responsive-img"
+                    className="hero-founder-avatar"
                   />
+                  <div className="stack-sm" style={{ gap: 4, minWidth: 0 }}>
+                    <strong style={{ color: "var(--color-on-primary)", fontSize: "0.95rem" }}>
+                      Dr. A.R. Khan
+                    </strong>
+                    <span style={{ color: "var(--color-primary-inverse)", fontSize: "0.875rem" }}>
+                      Founder &amp; Chief Mentor · Lead Faculty for General Studies &amp; PMP
+                    </span>
+                  </div>
                 </div>
+                <div style={{ paddingTop: 6 }}>
+                  <Link
+                    href="/about"
+                    style={{
+                      color: "var(--color-on-primary)",
+                      fontSize: "0.875rem",
+                      fontWeight: 600,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                    }}
+                  >
+                    <span>Read Dr. Khan&rsquo;s Academic Legacy</span>
+                    <ArrowRightIcon size={15} />
+                  </Link>
+                </div>
+              </div>
+            </aside>
+
+            <div className="hero-collage-inset">
+              <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+                <Image
+                  src="/images/2026/h-1.png"
+                  alt="KSG India UPSC Civil Services Legacy Crest"
+                  width={180}
+                  height={90}
+                  className="hero-inset-crest"
+                />
                 <div className="stack-sm" style={{ gap: 4, minWidth: 0 }}>
-                  <strong style={{ color: "var(--color-on-primary)", fontSize: "0.95rem" }}>
-                    Dr. A.R. Khan
-                  </strong>
-                  <span style={{ color: "var(--color-primary-inverse)", fontSize: "0.875rem" }}>
-                    Founder &amp; Chief Mentor · Lead Faculty for General Studies &amp; PMP
-                  </span>
+                  <span className="badge badge-accent">3x All India Highest GS Score</span>
+                  <span className="mono-meta">UPSC CSE Academic Legacy</span>
                 </div>
               </div>
-              <div style={{ paddingTop: 6 }}>
-                <Link
-                  href="/about"
-                  style={{
-                    color: "var(--color-on-primary)",
-                    fontSize: "0.875rem",
-                    fontWeight: 600,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                  }}
-                >
-                  <span>Read Dr. Khan&rsquo;s Academic Legacy</span>
-                  <ArrowRightIcon size={15} />
-                </Link>
-              </div>
+              <Link
+                href="/pt-shala"
+                style={{
+                  fontSize: "0.8125rem",
+                  fontWeight: 600,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                <span>Free PT &amp; Mock Portal</span>
+                <ArrowRightIcon size={14} />
+              </Link>
             </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -260,7 +227,7 @@ export function HomeStatsSection() {
           <p className="eyebrow">TRACK RECORD SINCE 2008</p>
           <h2 id="home-stats-heading">Measurable Outcomes Across Every Stage of UPSC CSE</h2>
         </div>
-        <StatGrid stats={HERO_STATS} />
+        <StatsBento />
         <div className="grid-3">
           {VISUAL_PILLARS.map((item) => (
             <div

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ResultsFilterClient } from "@/components/ksg/CentersHubFilterClient";
-import { Breadcrumbs, ButtonLink, SectionHeader, StatGrid } from "@/components/ui/Primitives";
+import { Breadcrumbs, ButtonLink, SectionHeader } from "@/components/ui/Primitives";
+import { StatsBento } from "@/components/ui/StatsBento";
 import { SEED_TOPPERS } from "@/lib/data/seed/results";
 
 export const metadata: Metadata = {
@@ -8,29 +9,6 @@ export const metadata: Metadata = {
   description:
     "Consistent UPSC Civil Services Examination selections since 2008 at KSG India: AIR 1 Ishita Kishore, AIR 1 Shruti Sharma, AIR 2 Garima Lohia, AIR 5 Srushti Deshmukh, and more.",
 };
-
-const RESULTS_STATS = [
-  {
-    value: "2,400+",
-    label: "Total Selections",
-    note: "IAS, IPS, IFS & Allied Services",
-  },
-  {
-    value: "Multiple AIR 1",
-    label: "All India Rank 1",
-    note: "2015, 2021 & 2022 UPSC CSE",
-  },
-  {
-    value: "3 Times",
-    label: "Highest GS Score",
-    note: "All-India Top GS Marks in 5 Years",
-  },
-  {
-    value: "1:10",
-    label: "PMP Mentorship Ratio",
-    note: "Mains & Personality Test Panels",
-  },
-];
 
 export default function ResultsPage() {
   return (
@@ -48,7 +26,34 @@ export default function ResultsPage() {
             </p>
           </div>
 
-          <StatGrid stats={RESULTS_STATS} />
+          <StatsBento
+            primaryStat={{
+              badge: "KSG Results · 2008 – Present",
+              value: "2,400+",
+              title: "Total UPSC CSE Selections",
+              description:
+                "IAS, IPS, IFS, and Allied Services rankers mentored through General Studies Foundation, AWSDP+, and PMP.",
+            }}
+            secondaryStat={{
+              eyebrow: "All India Rank 1",
+              headline: "Multiple AIR 1",
+              subtitle: "Ishita Kishore · Shruti Sharma · Tina Dabi (2015, 2021 & 2022)",
+              caption: "3 Times Highest GS Score in 5 Years",
+            }}
+            tertiaryStats={[
+              {
+                value: "1:10",
+                label: "PMP Mentorship Ratio",
+                note: "Mains & Personality Test Panels",
+              },
+              {
+                value: "8 City Campuses + KOL",
+                label: "Offline & Live Hybrid",
+                note: "Pan-India Classroom & Online Merit",
+                accent: "★",
+              },
+            ]}
+          />
         </div>
       </section>
 
