@@ -14,9 +14,9 @@ Complete the 11-page KSG India (`ksgindia.com`) UPSC/IAS digital platform across
 1. **Stage 1 — Stitch Design Completion:** Use a parallel Stitch MCP agent team (`EnableMCPTools: true`) to generate the 5 missing `1280px` desktop screens inside `projects/7523676788232374854` using `KSG India — Design System`, then download and archive all 11 screens (HTML + `=w1280` PNGs) under `.stitch/`.
 2. **Stage 2 — Next.js 16 Implementation:** Replace the starter UI scaffold (`/setup`, `/interview`, `/feedback`) with the 11 KSG India routes, typed Zod data catalogs, and validated `/api/counseling` + `/api/admission` handlers via sequential `<=5`-file vertical slices under `.agents/ORCHESTRATION.md`.
 
-### Non-Goals
+### Non-Goals & Vercel Zero-Database Constraint
 - No separate `MOBILE` Stitch screens (mobile `390px` responsiveness is implemented directly in Next.js using the `-mobile` typography scale and single-column collapse rules from `KSG India — Design System`).
-- No external database, live payment gateway SDK, or new npm runtime/build dependencies.
+- **Vercel Zero-Database Readiness:** No external database, ORM, Redis, live payment gateway SDK, or new npm runtime/build dependencies. All 11 routes pre-render cleanly (`generateStaticParams` + `dynamicParams = false` on `/courses/[slug]`), and `/api/counseling` + `/api/admission` run as stateless Next.js Route Handlers with zero required environment variables (returning instant confirmation reference IDs with best-effort per-instance rate limiting).
 - `src/lib/interview.ts`, `src/prompts/interview.ts`, and `evals/` remain intact so `npm run eval` stays green while starter UI routes are retired.
 
 ---

@@ -8,6 +8,12 @@
 
 **Tech Stack:** Next.js 16.5, React 19.3, TypeScript 6 (strict), Zod 4.6, Vitest 5 (node env + `react-dom/server`), Playwright 1.65 + `@axe-core/playwright`, Stitch MCP (`call_mcp_tool`).
 
+**Vercel Zero-Database Deployment Guarantees:**
+- Zero database drivers, ORMs, or required runtime/build environment variables (`.env.example` needs no DB keys).
+- All 10 static routes (`/`, `/about`, `/courses`, `/admissions`, `/upsc-hub`, `/current-affairs`, `/centers`, `/results`, `/test-series`, `/contact`) plus `/courses/[slug]` (via `generateStaticParams()` and `dynamicParams = false`) pre-render cleanly during `next build`.
+- `POST /api/counseling` and `POST /api/admission` run as stateless Next.js Route Handlers (Vercel Serverless Functions): they validate payloads with Zod, enforce honeypot + best-effort per-instance rate limits, log zero PII, and return instant confirmation reference IDs (`KSG-CNS-XXXXXX` / `KSG-ADM-XXXXXX`) without writing to an external DB.
+- Verify `npm run build` succeeds with zero environment variables set before handoff (never deploy or `git push` automatically).
+
 ---
 
 ## Shared Stitch Design System Block (Include in All Stage 1 Prompts)
@@ -2401,9 +2407,9 @@ git commit -m "feat(pages): implement Admissions, Contact, and retire starter ro
 
 Fix any **Blockers** via `implementer` (max 2 loops), re-running `npm run check` after fixes.
 
-- [ ] **Step 2: Run `ui-verifier` and `npm run eval`**
+- [ ] **Step 2: Run `ui-verifier`, Vercel build verification, and `npm run eval`**
 
-`ui-verifier` executes `npm run build` + `npm run test:e2e`, captures desktop (`1280x800`) and mobile (`390x844`) screenshots under `test-results/`, and confirms zero axe violations and zero horizontal overflow. Run `npm run eval` and verify `4/4` golden cases pass.
+`ui-verifier` executes `npm run build` (confirming static pre-rendering for all 11 routes including `/courses/[slug]` + stateless `/api/counseling` & `/api/admission` functions with zero database or env vars required) + `npm run test:e2e`, captures desktop (`1280x800`) and mobile (`390x844`) screenshots under `test-results/`, and confirms zero axe violations and zero horizontal overflow. Run `npm run eval` and verify `4/4` golden cases pass.
 
 - [ ] **Step 3: Run `docs-keeper` and commit**
 
