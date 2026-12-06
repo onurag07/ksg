@@ -44,6 +44,9 @@ export function SiteFooter() {
             <a href="tel:+919654376543" className="tabular-nums">
               9654376543
             </a>
+            <br />
+            Email:{" "}
+            <a href="mailto:khanstudygroup@gmail.com">khanstudygroup@gmail.com</a>
           </p>
           <ul className="footer-social-list" aria-label="KSG India social channels">
             {SOCIAL_LINKS.map((social) => (

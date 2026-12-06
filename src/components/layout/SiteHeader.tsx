@@ -162,6 +162,31 @@ export function SiteHeader() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
+      <div className="site-preheader" role="region" aria-label="KSG India contact bar">
+        <div className="container preheader-inner">
+          <div className="preheader-contact">
+            <a href="mailto:khanstudygroup@gmail.com" className="preheader-link">
+              khanstudygroup@gmail.com
+            </a>
+            <a href="tel:+919654376543" className="preheader-link tabular-nums">
+              +91 96543 76543
+            </a>
+          </div>
+          <div className="preheader-actions">
+            <Link href="/admissions/pay-fees" className="preheader-link">
+              Pay Fees Online
+            </Link>
+            <a
+              href="https://ksglive.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="preheader-link"
+            >
+              KSG Live Portal
+            </a>
+          </div>
+        </div>
+      </div>
       <div className="container header-inner">
         <Link href="/" className="brand-mark">
           <Image

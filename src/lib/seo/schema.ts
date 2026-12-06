@@ -24,9 +24,11 @@ export function buildOrganizationSchema() {
       name: "Dr. A.R. Khan",
     },
     telephone: "+91-9654376543",
+    email: "khanstudygroup@gmail.com",
     contactPoint: {
       "@type": "ContactPoint" as const,
       telephone: "+91-9654376543",
+      email: "khanstudygroup@gmail.com",
       contactType: "admissions & counseling",
       availableLanguage: ["English", "Hindi"],
     },
