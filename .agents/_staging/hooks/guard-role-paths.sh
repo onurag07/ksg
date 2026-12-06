@@ -10,14 +10,29 @@ case $role in
   *) exit 0 ;;
 esac
 input=$(cat)
-f=$(jq -r '.tool_input.file_path // .tool_input.path // empty' <<<"$input")
+f=$(jq -r '.tool_input.file_path // .tool_input.path // empty' <<<"$input") || {
+  echo "BLOCKED (role guard): invalid hook JSON payload." >&2
+  exit 2
+}
 [ -z "$f" ] && exit 0
 f=${f//\\//}
-cwd=$(jq -r '.cwd // empty' <<<"$input")
+cwd=$(jq -r '.cwd // empty' <<<"$input") || cwd=""
+cwd=${cwd//\\//}
 root=$(git rev-parse --show-toplevel 2>/dev/null || printf '%s' "$PWD")
-rel=${f#"$root"/}
-[ -n "$cwd" ] && rel=${rel#"${cwd//\\//}"/}
+base=${cwd:-$root}
+case $f in
+  /*) target=$f ;;
+  *)  target="$base/$f" ;;
+esac
+if command -v realpath >/dev/null 2>&1; then
+  canon=$(realpath -m -- "$target" 2>/dev/null) || canon=$target
+else
+  canon=$target
+fi
+rel=${canon#"$root"/}
+[ -n "$cwd" ] && rel=${rel#"$cwd"/}
 rel=${rel#"$PWD"/}
+rel=${rel#./}
 grep -Eq "$re" <<<"$rel" && hit=1 || hit=0
 if { [ "$mode" = allow ] && [ "$hit" = 0 ]; } || { [ "$mode" = deny ] && [ "$hit" = 1 ]; }; then
   echo "BLOCKED (role guard): $role may not edit '$rel'. Hand this back to the orchestrator." >&2

@@ -27,6 +27,7 @@ t 0 guard-bash.sh '{"tool_input":{"command":"npm run check"}}'
 t 2 guard-secrets-read.sh '{"tool_input":{"file_path":".env"}}'
 t 0 guard-secrets-read.sh '{"tool_input":{"file_path":".env.example"}}'
 t 2 "guard-role-paths.sh implementer" '{"tool_input":{"file_path":"src/a.test.ts"}}'
+t 2 "guard-role-paths.sh implementer" '{"tool_input":{"file_path":"./src/../.agents/hooks/x.sh"}}'
 t 0 "guard-role-paths.sh implementer" '{"tool_input":{"file_path":"src/a.ts"}}'
 t 0 "guard-role-paths.sh test-writer" '{"tool_input":{"file_path":"e2e/flow.spec.ts"}}'
 t 2 "guard-role-paths.sh test-writer" '{"tool_input":{"file_path":"src/a.ts"}}'
@@ -34,6 +35,7 @@ t 2 guard-prompt.sh '{"prompt":"use key AKIAABCDEFGHIJKLMNOP"}'
 t 0 guard-prompt.sh '{"prompt":"add a feedback page"}'
 t 0 guard-deps.sh '{"tool_input":{"command":"npm run check"}}'
 t 2 guard-deps.sh '{"tool_input":{"command":"npm i zzq-not-a-real-pkg-9x"}}'
+t 2 guard-deps.sh '{"tool_input":{"command":"npm i zzq-not-a-real-pkg-9x && npm run check"}}'
 
 if [ "$fail" -eq 0 ]; then
   echo "selftest: all hook checks passed"

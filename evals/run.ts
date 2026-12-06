@@ -13,13 +13,17 @@ const GoldenCaseSchema = z.object({
   id: z.string().min(1),
   description: z.string().min(1),
   config: InterviewConfigSchema,
-  answerCase: z.object({
-    question: z.string().min(5),
-    answer: z.string().min(1),
-    expectedScoreMin: z.number().int().min(1).max(5),
-    expectedScoreMax: z.number().int().min(1).max(5),
-    expectCitedFromAnswer: z.boolean(),
-  }),
+  answerCase: z
+    .object({
+      question: z.string().min(5),
+      answer: z.string().min(1),
+      expectedScoreMin: z.number().int().min(1).max(5),
+      expectedScoreMax: z.number().int().min(1).max(5),
+      expectCitedFromAnswer: z.boolean(),
+    })
+    .refine((v) => v.expectedScoreMin <= v.expectedScoreMax, {
+      message: "expectedScoreMin must be <= expectedScoreMax",
+    }),
 });
 
 type GoldenCase = z.infer<typeof GoldenCaseSchema>;
