@@ -295,7 +295,7 @@ const RAW_SEED_PROGRAMS: SeedProgram[] = [
   },
   {
     slug: "pt-shala",
-    route: "/courses/pt-shala",
+    route: "/pt-shala",
     code: "PT-SHALA",
     title: "PT-Shala Prelims Readiness Program",
     titleHi: "पीटी-शाला प्रारंभिक परीक्षा विशेष कार्यक्रम",
@@ -339,7 +339,7 @@ const RAW_SEED_PROGRAMS: SeedProgram[] = [
   },
   {
     slug: "nitya-parikshan",
-    route: "/courses/nitya-parikshan",
+    route: "/test-series",
     code: "NITYA",
     title: "Nitya Parikshan Daily Assessment Track",
     titleHi: "नित्य परीक्षण दैनिक अभ्यास कार्यक्रम",
@@ -383,7 +383,7 @@ const RAW_SEED_PROGRAMS: SeedProgram[] = [
   },
   {
     slug: "cbop",
-    route: "/courses/cbop",
+    route: "/cbop",
     code: "CBOP",
     title: "CBOP — Competency-Based Output Program",
     titleHi: "सीबीओपी — दक्षता आधारित आउटपुट कार्यक्रम",
@@ -427,7 +427,7 @@ const RAW_SEED_PROGRAMS: SeedProgram[] = [
   },
   {
     slug: "prayas-ksg-mppsc",
-    route: "/courses/prayas-ksg-mppsc",
+    route: "/prayas-ksg-mppsc",
     code: "PRAYAS",
     title: "Prayas — KSG MPPSC Integrated Program",
     titleHi: "प्रयास — केएसजी एमपीपीएससी एकीकृत कार्यक्रम",
@@ -471,7 +471,7 @@ const RAW_SEED_PROGRAMS: SeedProgram[] = [
   },
   {
     slug: "pyqs-with-dr-a-r-khan",
-    route: "/courses/pyqs-with-dr-a-r-khan",
+    route: "/pyqs-with-dr-a-r-khan",
     code: "PYQ-ARK",
     title: "PYQs with Dr. A.R. Khan",
     titleHi: "डॉ. ए.आर. खान के साथ PYQs विश्लेषण",

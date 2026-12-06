@@ -303,7 +303,7 @@ const RAW_BLOG_CATEGORIES: BlogCategoryMeta[] = [
     eyebrow: "STAGE 1 · GS I & CSAT MASTERY",
     description:
       "Analytical methods for handling multi-statement Prelims traps, CSAT comprehension accuracy, and 18-month Current Connect revision loops.",
-    recommendedHref: "/courses/pt-shala",
+    recommendedHref: "/pt-shala",
     recommendedLabel: "Explore PT Shala Prelims Track",
   },
   {
@@ -312,7 +312,7 @@ const RAW_BLOG_CATEGORIES: BlogCategoryMeta[] = [
     eyebrow: "STAGE 3 · PERSONALITY TEST (275 MARKS)",
     description:
       "Practical frameworks for DAF line-by-line scrutiny, home-state and optional questions, and poised administrative responses before the UPSC Board.",
-    recommendedHref: "/interview",
+    recommendedHref: "/upsc-hub/interviews",
     recommendedLabel: "Try AI Interview Studio",
   },
   {

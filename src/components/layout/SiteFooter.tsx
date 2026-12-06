@@ -1,19 +1,83 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ComponentType } from "react";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  TelegramIcon,
+  WhatsAppChannelIcon,
+  WhatsAppChatIcon,
+  XIcon,
+  YouTubeIcon,
+} from "@/components/ui/Icons";
 
-const SOCIAL_LINKS = [
-  { href: "https://www.youtube.com/@ksg_ias", label: "YouTube" },
-  { href: "https://t.me/ksgindia", label: "Telegram" },
-  { href: "https://www.instagram.com/ksg_ias/", label: "Instagram" },
-  { href: "https://www.facebook.com/KSGIAS", label: "Facebook" },
-  { href: "https://x.com/KSG_IAS", label: "X" },
-  { href: "https://www.linkedin.com/company/ksg-india/", label: "LinkedIn" },
+type SocialLink = {
+  href: string;
+  label: string;
+  title: string;
+  ariaLabel: string;
+  Icon: ComponentType<{ size?: number }>;
+};
+
+const SOCIAL_LINKS: readonly SocialLink[] = [
+  {
+    href: "https://www.youtube.com/@ksg_ias",
+    label: "YouTube",
+    title: "YouTube",
+    ariaLabel: "KSG India on YouTube",
+    Icon: YouTubeIcon,
+  },
+  {
+    href: "https://t.me/ksgindia",
+    label: "Telegram",
+    title: "Telegram",
+    ariaLabel: "KSG India on Telegram",
+    Icon: TelegramIcon,
+  },
+  {
+    href: "https://www.instagram.com/ksg_ias/",
+    label: "Instagram",
+    title: "Instagram",
+    ariaLabel: "KSG India on Instagram",
+    Icon: InstagramIcon,
+  },
+  {
+    href: "https://www.facebook.com/KSGIAS",
+    label: "Facebook",
+    title: "Facebook",
+    ariaLabel: "KSG India on Facebook",
+    Icon: FacebookIcon,
+  },
+  {
+    href: "https://x.com/KSG_IAS",
+    label: "X",
+    title: "X",
+    ariaLabel: "KSG India on X",
+    Icon: XIcon,
+  },
+  {
+    href: "https://www.linkedin.com/company/ksg-india/",
+    label: "LinkedIn",
+    title: "LinkedIn",
+    ariaLabel: "KSG India on LinkedIn",
+    Icon: LinkedInIcon,
+  },
   {
     href: "https://whatsapp.com/channel/0029Va9fN9e7Noa9w9cK6G1l",
     label: "WhatsApp Channel",
+    title: "WhatsApp Channel (Official Updates)",
+    ariaLabel: "KSG India WhatsApp Channel (Official Updates)",
+    Icon: WhatsAppChannelIcon,
   },
-  { href: "https://wa.me/919654376543", label: "WhatsApp Chat" },
-] as const;
+  {
+    href: "https://wa.me/919654376543",
+    label: "WhatsApp Chat",
+    title: "WhatsApp Chat (Counselor Support)",
+    ariaLabel: "Chat with KSG India Counselor on WhatsApp",
+    Icon: WhatsAppChatIcon,
+  },
+];
 
 export function SiteFooter() {
   return (
@@ -49,18 +113,23 @@ export function SiteFooter() {
             <a href="mailto:khanstudygroup@gmail.com">khanstudygroup@gmail.com</a>
           </p>
           <ul className="footer-social-list" aria-label="KSG India social channels">
-            {SOCIAL_LINKS.map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-link"
-                >
-                  {social.label}
-                </a>
-              </li>
-            ))}
+            {SOCIAL_LINKS.map((social) => {
+              const Icon = social.Icon;
+              return (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={social.title}
+                    aria-label={social.ariaLabel}
+                    className="footer-social-link"
+                  >
+                    <Icon size={18} />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
