@@ -15,6 +15,7 @@ export const CourseProgramSchema = z.object({
   feeInr: z.number().int().positive(),
   mentorshipRatio: z.string().min(1),
   nextBatchDate: z.string().min(1),
+  imageSrc: z.string().min(1),
   summary: z.string().min(10),
   summaryHi: z.string().min(10),
   highlights: z.array(z.string().min(1)).min(3),

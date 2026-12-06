@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AccordionGroup } from "@/components/ui/AccordionGroup";
@@ -143,6 +144,16 @@ export default async function CourseDetailPage({
                 gap: 20,
               }}
             >
+              <Image
+                src={course.imageSrc}
+                alt={`${course.title} (${course.code})`}
+                width={560}
+                height={380}
+                className="responsive-img"
+                sizes="(max-width: 768px) 100vw, 40vw"
+                priority
+              />
+
               <div className="stack-sm">
                 <span
                   className="mono-meta"
@@ -310,7 +321,7 @@ export default async function CourseDetailPage({
         <div className="container stack-lg">
           <SectionHeader
             eyebrow="ARCHITECTURAL COMPARISON"
-            title="Compare All 5 KSG UPSC Programs"
+            title={`Compare All ${allCourses.length} KSG UPSC Programs`}
             subtitle="Evaluate duration, mentorship ratio, delivery format, next batch date, and tuition fees side by side."
           />
 

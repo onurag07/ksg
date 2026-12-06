@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
@@ -154,7 +155,7 @@ export function CoursesFilterClient({ courses }: { courses: CourseProgram[] }) {
         <div className="card" style={{ alignItems: "flex-start" }}>
           <h3>No programs match the selected filters</h3>
           <p className="muted-copy">
-            Try resetting the delivery format or medium filter to view all five KSG UPSC tracks.
+            Try resetting the delivery format or medium filter to view all {courses.length} KSG UPSC tracks.
           </p>
           <button type="button" className="btn btn-primary" onClick={resetFilters}>
             Show All Programs
@@ -174,7 +175,16 @@ export function CoursesFilterClient({ courses }: { courses: CourseProgram[] }) {
                 style={{ justifyContent: "space-between", gap: 18 }}
               >
                 <div className="stack-sm">
-                  <div className="row-wrap" style={{ justifyContent: "space-between" }}>
+                  <Image
+                    src={course.imageSrc}
+                    alt={`${primaryTitle} (${course.code})`}
+                    width={480}
+                    height={320}
+                    className="responsive-img"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    style={{ aspectRatio: "3 / 2" }}
+                  />
+                  <div className="row-wrap" style={{ justifyContent: "space-between", paddingTop: 4 }}>
                     <span className="badge badge-accent">{course.code}</span>
                     <span className="mono-meta">
                       {FORMAT_LABELS[course.format]} · {MEDIUM_LABELS[course.medium]}
