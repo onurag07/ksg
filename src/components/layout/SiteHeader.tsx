@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
 
 const NAV_LINKS = [
@@ -17,13 +17,18 @@ const NAV_LINKS = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
 
+    firstMobileLinkRef.current?.focus();
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        menuBtnRef.current?.focus();
       }
     }
 
@@ -65,6 +70,7 @@ export function SiteHeader() {
             Book Counseling
           </Link>
           <button
+            ref={menuBtnRef}
             type="button"
             className="icon-btn mobile-menu-btn"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -81,9 +87,14 @@ export function SiteHeader() {
         <nav id="mobile-navigation" aria-label="Mobile" className="mobile-nav">
           <div className="container mobile-nav-inner">
             <ul>
-              {NAV_LINKS.map((item) => (
+              {NAV_LINKS.map((item, index) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
+                  <Link
+                    ref={index === 0 ? firstMobileLinkRef : undefined}
+                    href={item.href}
+                    className="mobile-nav-link"
+                    onClick={() => setMenuOpen(false)}
+                  >
                     {item.label}
                   </Link>
                 </li>
