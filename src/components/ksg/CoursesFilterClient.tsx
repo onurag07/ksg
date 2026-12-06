@@ -175,24 +175,26 @@ export function CoursesFilterClient({ courses }: { courses: CourseProgram[] }) {
                 style={{ justifyContent: "space-between", gap: 18 }}
               >
                 <div className="stack-sm">
-                  <Image
-                    src={course.imageSrc}
-                    alt={`${primaryTitle} (${course.code})`}
-                    width={480}
-                    height={320}
-                    className="responsive-img"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    style={{ aspectRatio: "3 / 2" }}
-                  />
-                  <div className="row-wrap" style={{ justifyContent: "space-between", paddingTop: 4 }}>
-                    <span className="badge badge-accent">{course.code}</span>
-                    <span className="mono-meta">
-                      {FORMAT_LABELS[course.format]} · {MEDIUM_LABELS[course.medium]}
-                    </span>
+                  <div className="course-card-top">
+                    <Image
+                      src={course.imageSrc}
+                      alt={`${primaryTitle} (${course.code})`}
+                      width={112}
+                      height={112}
+                      className="course-card-thumb"
+                      sizes="(max-width: 640px) 96px, 112px"
+                    />
+                    <div className="stack-sm" style={{ minWidth: 0, flex: 1, gap: 6 }}>
+                      <div className="row-wrap" style={{ justifyContent: "space-between", gap: 8 }}>
+                        <span className="badge badge-accent">{course.code}</span>
+                        <span className="mono-meta">
+                          {FORMAT_LABELS[course.format]} · {MEDIUM_LABELS[course.medium]}
+                        </span>
+                      </div>
+                      <h3 style={{ fontSize: "1.25rem" }}>{primaryTitle}</h3>
+                      <p className="mono-meta">{secondaryTitle}</p>
+                    </div>
                   </div>
-
-                  <h3 style={{ fontSize: "1.25rem", paddingTop: 4 }}>{primaryTitle}</h3>
-                  <p className="mono-meta">{secondaryTitle}</p>
                   <p className="muted-copy">{summaryText}</p>
                 </div>
 

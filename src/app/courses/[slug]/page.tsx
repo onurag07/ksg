@@ -144,37 +144,40 @@ export default async function CourseDetailPage({
                 gap: 20,
               }}
             >
-              <Image
-                src={course.imageSrc}
-                alt={`${course.title} (${course.code})`}
-                width={560}
-                height={380}
-                className="responsive-img"
-                sizes="(max-width: 768px) 100vw, 40vw"
-                priority
-              />
-
               <div className="stack-sm">
-                <span
-                  className="mono-meta"
-                  style={{
-                    color: "var(--color-primary-inverse)",
-                    fontWeight: 600,
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  PROGRAM FEE &amp; BATCH SCHEDULE
-                </span>
-                <div
-                  className="display-serif tabular-nums"
-                  style={{
-                    fontSize: "2.25rem",
-                    fontWeight: 600,
-                    color: "var(--color-on-primary)",
-                  }}
-                >
-                  ₹{course.feeInr.toLocaleString("en-IN")}
+                <div className="row-wrap" style={{ alignItems: "center", gap: 16 }}>
+                  <Image
+                    src={course.imageSrc}
+                    alt={`${course.title} (${course.code})`}
+                    width={128}
+                    height={128}
+                    sizes="128px"
+                    className="course-detail-thumb"
+                    priority
+                  />
+                  <div className="stack-sm" style={{ flex: "1 1 160px", minWidth: 0, gap: 6 }}>
+                    <span
+                      className="mono-meta"
+                      style={{
+                        color: "var(--color-primary-inverse)",
+                        fontWeight: 600,
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      PROGRAM FEE &amp; BATCH SCHEDULE
+                    </span>
+                    <div
+                      className="display-serif tabular-nums"
+                      style={{
+                        fontSize: "2.25rem",
+                        fontWeight: 600,
+                        color: "var(--color-on-primary)",
+                      }}
+                    >
+                      ₹{course.feeInr.toLocaleString("en-IN")}
+                    </div>
+                  </div>
                 </div>
                 <p style={{ color: "var(--color-primary-inverse)", fontSize: "0.875rem" }}>
                   Includes bilingual EN / हिन्दी study booklets, mentor allocation, and module

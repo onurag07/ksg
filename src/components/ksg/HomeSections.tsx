@@ -455,29 +455,39 @@ export function HomeMethodologySection() {
         </div>
 
         <div className="grid-2">
-          <figure className="card" style={{ margin: 0 }}>
+          <figure className="card discipline-card">
             <Image
               src="/images/2026/h-2.png"
               alt="KSG India UPSC Classroom Pedagogy and Mentorship Highlights"
-              width={900}
-              height={1035}
-              className="responsive-img"
+              width={210}
+              height={242}
+              sizes="(max-width: 640px) 210px, 210px"
+              className="discipline-media"
             />
-            <figcaption className="mono-meta">
-              Integrated Prelims-cum-Mains classroom framework &amp; answer evaluation rhythm
-            </figcaption>
+            <div className="stack-sm">
+              <span className="badge">PEDAGOGY</span>
+              <h3 style={{ fontSize: "1.05rem" }}>Classroom Pedagogy &amp; Mentorship</h3>
+              <figcaption className="muted-copy">
+                Integrated Prelims-cum-Mains classroom framework &amp; answer evaluation rhythm
+              </figcaption>
+            </div>
           </figure>
-          <figure className="card" style={{ margin: 0 }}>
+          <figure className="card discipline-card">
             <Image
               src="/images/2026/h-3.png"
               alt="KSG India UPSC CSE Toppers and Academic Excellence Highlights"
-              width={900}
-              height={1035}
-              className="responsive-img"
+              width={210}
+              height={242}
+              sizes="(max-width: 640px) 210px, 210px"
+              className="discipline-media"
             />
-            <figcaption className="mono-meta">
-              Consistent top-10 All India Ranks mentored across Foundation, PMP &amp; Interview panels
-            </figcaption>
+            <div className="stack-sm">
+              <span className="badge badge-accent">RESULTS</span>
+              <h3 style={{ fontSize: "1.05rem" }}>Top-10 All India Rank Holders</h3>
+              <figcaption className="muted-copy">
+                Consistent top-10 All India Ranks mentored across Foundation, PMP &amp; Interview panels
+              </figcaption>
+            </div>
           </figure>
         </div>
       </div>

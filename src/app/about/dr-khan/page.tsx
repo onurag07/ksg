@@ -66,13 +66,13 @@ export default function DrKhanPage() {
                 gap: 20,
               }}
             >
-              <div style={{ width: "100%", maxWidth: 420, marginInline: "auto" }}>
+              <div className="portrait-frame">
                 <Image
                   src={DR_KHAN_PROFILE.portraitSrc}
                   alt={DR_KHAN_PROFILE.portraitAlt}
-                  width={500}
-                  height={500}
-                  sizes="(max-width: 768px) 100vw, 420px"
+                  width={220}
+                  height={220}
+                  sizes="220px"
                   className="responsive-img"
                   priority
                   unoptimized
