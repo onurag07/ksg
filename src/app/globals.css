@@ -416,6 +416,9 @@ a { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-
   .preheader-actions { display: none; }
   .preheader-contact { gap: 12px; font-size: 0.75rem; }
 }
+@media (min-width: 641px) {
+  .mobile-nav-student-login { display: none; }
+}
 @media (max-width: 480px) {
   .brand-text span { display: none; }
   .header-actions .btn-accent { padding: 8px 12px; font-size: 0.8125rem; }

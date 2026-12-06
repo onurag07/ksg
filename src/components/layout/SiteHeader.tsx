@@ -334,7 +334,10 @@ export function SiteHeader() {
                 </Link>
               </li>
               {MOBILE_NAV_SECTIONS.map((section) => (
-                <li key={section.id}>
+                <li
+                  key={section.id}
+                  className={section.id === "students-login" ? "mobile-nav-student-login" : undefined}
+                >
                   <details className="mobile-nav-details">
                     <summary className="mobile-nav-summary">
                       <span>{section.label}</span>
