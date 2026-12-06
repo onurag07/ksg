@@ -78,6 +78,18 @@ const NAV_SECTIONS: readonly NavSection[] = [
   },
 ] as const;
 
+const MOBILE_NAV_SECTIONS: readonly NavSection[] = [
+  ...NAV_SECTIONS,
+  {
+    id: "students-login",
+    label: "Students\u2019 Login",
+    items: [
+      { href: "/admissions/pay-fees", label: "Pay Fees Online" },
+      { href: "https://ksglive.com/", label: "KSG Live Portal", external: true },
+    ],
+  },
+] as const;
+
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -321,7 +333,7 @@ export function SiteHeader() {
                   Home
                 </Link>
               </li>
-              {NAV_SECTIONS.map((section) => (
+              {MOBILE_NAV_SECTIONS.map((section) => (
                 <li key={section.id}>
                   <details className="mobile-nav-details">
                     <summary className="mobile-nav-summary">
