@@ -21,7 +21,28 @@ Complete the 11-page KSG India (`ksgindia.com`) UPSC/IAS digital platform across
 
 ---
 
-## 2. Unified 11-Page Sitemap
+## 2. Complete Sitemap (`ksgindia.com` Header Menu + Footer Links)
+
+In addition to the 11 core Stitch screens, Next.js implements every internal header submenu and footer page from `https://www.ksgindia.com/` with local official brand assets under `public/images/`:
+
+### Official Brand Assets (`public/images/`, downloaded from `ksgindia.com`)
+- **Favicon:** `/images/icons/favicon.png` (wired in `src/app/layout.tsx` `metadata.icons`)
+- **Brand Logo:** `/images/site/logo.png` (rendered in `SiteHeader` and `SiteFooter` via `next/image`)
+- **Editorial & Course Imagery:** `/images/2026/h-1.png`–`h-3.png`, `/images/2026/icon-1.jpg`–`icon-3.jpg`, `/images/site/dr-khan-in.jpg`, `/images/site/ksg-logo.jpg`, `/images/site/media.png`, `/images/courses/gsfc.jpeg`, `kol.jpeg`, `afc.jpeg`, `test-series.jpeg`, `awsdp.jpeg`, `pmp.jpeg`, `prayas_sq.jpg`
+
+### Core 11 Stitch Routes + Header/Footer Sub-Routes
+| Section | Routes Covered | Official `ksgindia.com` Menu/Footer Mapping |
+|---------|---------------|----------------------------------------------|
+| Home | `/` | Home + Official Hero Banners & Icons |
+| About | `/about`, `/about/dr-khan`, `/about/media-coverage` | About Us, Dr Khan, Media Coverage |
+| Courses | `/courses`, `/courses/[slug]` (`gs-foundation`, `advance-foundation`, `kol-online`, `pmp-mentorship`, `awsdp-plus`, `neev-ncert`), `/test-series` | Courses, GSFC, AFC, KOL, PMP, AWSDP+, Test Series |
+| Admissions | `/admissions`, `/admissions/fee-structure`, `/admissions/pay-fees` | Admission, Fee Structure, Pay Fees Online |
+| UPSC Hub | `/upsc-hub`, `/upsc-hub/[topic]` (`notification`, `syllabus`, `prelims`, `mains`, `interviews`, `pyqs`, `book-list`) | UPSC, Notification, Syllabus, Prelims, Mains, Interviews, PYQs, Book List |
+| Current Affairs & Blog | `/current-affairs`, `/current-affairs/current-connect`, `/blog`, `/blog/[category]` (`ias-preparation`, `upsc-prelims`, `upsc-interview`, `dr-khan`) | Current Affairs, Current Connect, Blog & Categories |
+| Centers | `/centers`, `/centers/[id]` (`delhi-orn`, `delhi-rajendra-nagar`, `delhi-mukherjee`, `jaipur`, `bhopal`, `indore`, `patna`, `bengaluru`, `kolkata`) | Branches & Batches, Delhi-Rajendra Nagar, Bhopal, Indore |
+| Results & Footer Pages | `/results`, `/pt-shala`, `/mains-2025`, `/pyqs-with-dr-a-r-khan`, `/career`, `/prayas-ksg-mppsc`, `/reviews`, `/cbop`, `/terms`, `/contact` | Results, PT Shala, Mains 2025, PYQs with Dr. Khan, Career, Prayas MPPSC, Reviews, CBOP, T&C, Contact Us |
+
+*Note: Students' Login (`https://ksglive.com/`, `https://2023.ksglive.com/`) and official social/WhatsApp links stay outbound `rel="noopener noreferrer"` links in header/footer.*
 
 | # | Route | Page Title | Stitch Screen | Status in Stitch |
 |---|-------|-----------|---------------|------------------|
@@ -115,14 +136,16 @@ Following `.agents/ORCHESTRATION.md`, Stage 2 executes strictly on `chore/agent-
 
 | Slice | Title | Owned App/Lib Files (`<=5`) | Owned Test Files (`test-writer`) | Verification |
 |-------|-------|-----------------------------|----------------------------------|--------------|
-| S1 | Tokens & Global Chrome | `src/app/globals.css`, `src/app/layout.tsx`, `src/components/ui/Icons.tsx`, `src/components/layout/SiteHeader.tsx`, `src/components/layout/SiteFooter.tsx` | `src/components/layout/chrome.test.ts` (`renderToStaticMarkup` landmark/nav checks) | `npm run check` |
-| S2 | Shared UI Primitives | `src/components/ui/Primitives.tsx`, `src/components/ui/Tabs.tsx`, `src/components/ui/AccordionGroup.tsx`, `src/components/ui/LanguageToggle.tsx`, `src/components/ui/EnquiryForm.tsx` | `src/components/ui/ui.test.ts` (`renderToStaticMarkup` ARIA/semantic checks) | `npm run check` |
-| S3 | Zod Schemas & Catalog | `src/lib/ksg/schemas.ts`, `src/lib/ksg/data/courses.ts`, `src/lib/ksg/data/centers-results.ts`, `src/lib/ksg/data/exam-current.ts`, `src/lib/ksg/queries.ts` | `src/lib/ksg/queries.test.ts` | `npm run check` |
-| S4 | Public Enquiry APIs | `src/lib/ksg/rate-limit.ts`, `src/app/api/counseling/route.ts`, `src/app/api/admission/route.ts` | `src/app/api/counseling/route.test.ts`, `src/app/api/admission/route.test.ts` | `npm run check` |
-| S5 | Home, About & Results | `src/app/page.tsx`, `src/app/about/page.tsx`, `src/app/results/page.tsx`, `src/components/ksg/HomeSections.tsx` | `e2e/core-pages.spec.ts` (Playwright + axe for `/`, `/about`, `/results`) | `npm run check` |
-| S6 | Courses, Detail & Tests | `src/app/courses/page.tsx`, `src/app/courses/[slug]/page.tsx`, `src/app/test-series/page.tsx`, `src/components/ksg/CoursesFilterClient.tsx` | `src/lib/ksg/courses-routes.test.ts` | `npm run check` |
-| S7 | Centers, Hub & Current Affairs | `src/app/centers/page.tsx`, `src/app/upsc-hub/page.tsx`, `src/app/current-affairs/page.tsx`, `src/components/ksg/CentersHubFilterClient.tsx` | `src/lib/ksg/centers-hub.test.ts` | `npm run check` |
-| S8 | Admissions, Contact & Cleanup | `src/app/admissions/page.tsx`, `src/app/contact/page.tsx`, delete `src/app/setup/page.tsx`, `src/app/interview/page.tsx`, `src/app/feedback/page.tsx` | `e2e/smoke.spec.ts` (all 11 routes, axe-core, EN/HI toggle, forms) | `npm run check && npm run build && npm run test:e2e` |
+| S1–S6 | Foundation, APIs, Home/About/Results, Courses/Tests | Completed (`f0c9217`–`22e869d`) | See `docs/specs/ksg-india-redesign.md` | `npm run check` |
+| S6b | Official Logo, Favicon, Images & Header/Footer Nav | `public/images/**`, `src/app/layout.tsx`, `src/components/layout/SiteHeader.tsx`, `src/components/layout/SiteFooter.tsx`, `src/components/ksg/HomeSections.tsx` | `src/components/layout/chrome.test.ts` | `npm run check` |
+| S6c | Course Imagery & AWSDP+ Catalog Entry | `src/lib/ksg/schemas.ts`, `src/lib/ksg/data/courses.ts`, `src/components/ksg/CoursesFilterClient.tsx`, `src/app/courses/[slug]/page.tsx` | `src/lib/ksg/courses-routes.test.ts` | `npm run check` |
+| S7a | Centers & Center Detail Pages | `src/components/ksg/CentersHubFilterClient.tsx`, `src/app/centers/page.tsx`, `src/app/centers/[id]/page.tsx` | `src/lib/ksg/centers-hub.test.ts` | `npm run check` |
+| S7b | UPSC Hub, Current Affairs & Subpages | `src/app/upsc-hub/page.tsx`, `src/app/upsc-hub/[topic]/page.tsx`, `src/app/current-affairs/page.tsx`, `src/app/current-affairs/current-connect/page.tsx` | `src/lib/ksg/centers-hub.test.ts` | `npm run check` |
+| S8a | About Subpages, Blog & Editorial Data | `src/lib/ksg/data/editorial.ts`, `src/app/about/dr-khan/page.tsx`, `src/app/about/media-coverage/page.tsx`, `src/app/blog/page.tsx`, `src/app/blog/[category]/page.tsx` | `src/lib/ksg/editorial-routes.test.ts` | `npm run check` |
+| S8b | Admissions, Fee Structure, Pay Fees & Contact | `src/app/admissions/page.tsx`, `src/app/admissions/fee-structure/page.tsx`, `src/app/admissions/pay-fees/page.tsx`, `src/app/contact/page.tsx` | `src/lib/ksg/admissions-contact.test.ts` | `npm run check` |
+| S9a | Footer Institutional Data + PT Shala, Mains 2025, PYQs, Career | `src/lib/ksg/data/footer-pages.ts`, `src/components/ksg/EditorialPageView.tsx`, `src/app/pt-shala/page.tsx`, `src/app/mains-2025/page.tsx`, `src/app/pyqs-with-dr-a-r-khan/page.tsx` | `src/lib/ksg/footer-pages.test.ts` | `npm run check` |
+| S9b | Remaining Footer Pages (`career`, `prayas`, `reviews`, `cbop`, `terms`) | `src/app/career/page.tsx`, `src/app/prayas-ksg-mppsc/page.tsx`, `src/app/reviews/page.tsx`, `src/app/cbop/page.tsx`, `src/app/terms/page.tsx` | `src/lib/ksg/footer-pages.test.ts` | `npm run check` |
+| S10 | Starter Cleanup & Full Playwright E2E + Axe Gate | delete `src/app/setup/page.tsx`, `src/app/interview/page.tsx`, `src/app/feedback/page.tsx` | `e2e/smoke.spec.ts` (all header + footer routes, logo/images, axe, forms) | `npm run check && npm run build && npm run test:e2e` |
 
 ### Final Quality Gates
 1. `reviewer` and `security-auditor` run in parallel on the complete diff (Blockers resolved via `implementer`, max 2 loops).

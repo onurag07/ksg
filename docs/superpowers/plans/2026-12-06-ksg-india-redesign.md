@@ -2272,136 +2272,153 @@ git commit -m "feat(pages): implement Courses, Course Detail, and Test Series pa
 
 ---
 
-### Task 9 (Slice S7): Centers (`/centers`), UPSC Hub (`/upsc-hub`), and Current Affairs (`/current-affairs`)
+### Task 9 (Slice S6b): Official `ksgindia.com` Logo, Favicon, Images & Header/Footer Navigation
 
 **Files:**
-- Create: `src/components/ksg/CentersHubFilterClient.tsx`
-- Create: `src/app/centers/page.tsx`
-- Create: `src/app/upsc-hub/page.tsx`
-- Create: `src/app/current-affairs/page.tsx`
-- Test: `src/lib/ksg/centers-hub.test.ts`
+- Create: `public/images/icons/favicon.png`, `public/images/site/logo.png`, `public/images/site/ksg-logo.jpg`, `public/images/site/dr-khan-in.jpg`, `public/images/site/media.png`, `public/images/2026/h-1.png`, `h-2.png`, `h-3.png`, `icon-1.jpg`, `icon-2.jpg`, `icon-3.jpg`, `public/images/courses/gsfc.jpeg`, `kol.jpeg`, `afc.jpeg`, `test-series.jpeg`, `awsdp.jpeg`, `pmp.jpeg`, `prayas_sq.jpg`
+- Modify: `src/app/layout.tsx` (wire `metadata.icons` to `/images/icons/favicon.png`)
+- Modify: `src/components/layout/SiteHeader.tsx` (render `/images/site/logo.png` via `next/image` + full official 6-section dropdown/submenu navigation + Students' Login external links)
+- Modify: `src/components/layout/SiteFooter.tsx` (render `/images/site/logo.png` + full official footer columns, social links & WhatsApp `9654376543`)
+- Modify: `src/components/ksg/HomeSections.tsx` (integrate official `h-1..3.png`, `icon-1..3.jpg`, `dr-khan-in.jpg` via `next/image`)
+- Test: `src/components/layout/chrome.test.ts`
 
-- [ ] **Step 1: (`test-writer`) Write failing test `src/lib/ksg/centers-hub.test.ts`**
+- [ ] **Step 1: (`test-writer`) Expand `src/components/layout/chrome.test.ts` to assert official logo, header submenus, and all official footer links**
 
-```ts
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
-import CentersPage from "@/app/centers/page";
-import CurrentAffairsPage from "@/app/current-affairs/page";
-import UpscHubPage from "@/app/upsc-hub/page";
+Run: `npx vitest run src/components/layout/chrome.test.ts` -> confirm RED.
 
-describe("Centers, UPSC Hub, and Current Affairs routes", () => {
-  it("renders all 3 routes with domain headings and bilingual labels", () => {
-    const centersHtml = renderToStaticMarkup(createElement(CentersPage));
-    const hubHtml = renderToStaticMarkup(createElement(UpscHubPage));
-    const caHtml = renderToStaticMarkup(createElement(CurrentAffairsPage));
+- [ ] **Step 2: (`implementer`) Download verified `ksgindia.com` images into `public/images/` and update `layout.tsx`, `SiteHeader.tsx`, `SiteFooter.tsx`, `HomeSections.tsx`**
 
-    expect(centersHtml).toContain("Old Rajendra Nagar");
-    expect(hubHtml).toContain("UPSC Exam Hub");
-    expect(caHtml).toContain("Current Affairs");
-  });
-});
-```
-
-- [ ] **Step 2: Run test to verify RED**
-
-Run: `npx vitest run src/lib/ksg/centers-hub.test.ts`
-Expected: FAIL (`Cannot find module '@/app/centers/page'`).
-
-- [ ] **Step 3: (`implementer`) Implement `CentersHubFilterClient.tsx` and the 3 App Router pages**
-
-Include region tabs (`All`, `Delhi NCR`, `North & Central`, `East & South`) on `/centers`, `LanguageToggle` (EN/HI) + stage filter (`Prelims`, `Mains`, `Interview`) on `/upsc-hub`, and `LanguageToggle` (EN/HI) + GS category filter on `/current-affairs`.
-
-- [ ] **Step 4: Run check and commit**
-
-Run: `npm run check`
-Expected: PASS.
+- Use `curl -fsSL` from `https://www.ksgindia.com/images/...` into `public/images/...`.
+- Ensure all `next/image` usages specify explicit `width`, `height`, and descriptive `alt` text (`KSG India logo`, `Dr. A.R. Khan`, etc.) with zero unoptimized external hotlinks.
+- Run `npm run check` and commit:
 ```bash
-git add src/components/ksg/CentersHubFilterClient.tsx src/app/centers/ src/app/upsc-hub/ src/app/current-affairs/ src/lib/ksg/centers-hub.test.ts
-git commit -m "feat(pages): implement Centers, UPSC Hub, and Current Affairs pages"
+git add public/images/ src/app/layout.tsx src/components/layout/ src/components/ksg/HomeSections.tsx
+git commit -m "feat(brand): integrate official ksgindia.com logo, favicon, imagery, and full header/footer menus"
 ```
 
 ---
 
-### Task 10 (Slice S8): Admissions (`/admissions`), Contact (`/contact`), and Starter Cleanup
+### Task 10 (Slice S6c): Course Imagery & AWSDP+ Catalog Entry
+
+**Files:**
+- Modify: `src/lib/ksg/schemas.ts` (add `imageSrc: z.string().min(1)` on `CourseProgramSchema`)
+- Modify: `src/lib/ksg/data/courses.ts` (add `imageSrc` per course + `awsdp-plus` course program)
+- Modify: `src/components/ksg/CoursesFilterClient.tsx` (render course `imageSrc` via `next/image`)
+- Modify: `src/app/courses/[slug]/page.tsx` (render course hero `imageSrc` via `next/image`)
+- Test: `src/lib/ksg/courses-routes.test.ts`
+
+- [ ] **Step 1: (`test-writer`) Update `src/lib/ksg/courses-routes.test.ts` to cover `awsdp-plus` and `imageSrc` rendering** -> confirm RED.
+- [ ] **Step 2: (`implementer`) Update schemas, courses data, filter client, and course detail page; run `npm run check` and commit:**
+```bash
+git add src/lib/ksg/schemas.ts src/lib/ksg/data/courses.ts src/components/ksg/CoursesFilterClient.tsx src/app/courses/ src/lib/ksg/courses-routes.test.ts
+git commit -m "feat(courses): add official course imagery and AWSDP+ course detail route"
+```
+
+---
+
+### Task 11 (Slice S7a): Centers (`/centers`) & Center Detail (`/centers/[id]`)
+
+**Files:**
+- Create: `src/components/ksg/CentersHubFilterClient.tsx` (region filter for Centers + category/stage/EN-HI filters for Hub/Current Affairs)
+- Create: `src/app/centers/page.tsx`
+- Create: `src/app/centers/[id]/page.tsx` (`dynamicParams = false`, `generateStaticParams` covering all 8 centers + `delhi-rajendra-nagar` alias)
+- Test: `src/lib/ksg/centers-hub.test.ts`
+
+- [ ] **Step 1: (`test-writer`) Write failing test `src/lib/ksg/centers-hub.test.ts`** covering `/centers`, `/centers/delhi-rajendra-nagar`, `/centers/bhopal`, `/centers/indore`, `/upsc-hub`, `/upsc-hub/syllabus`, `/current-affairs`, `/current-affairs/current-connect`. Confirm RED.
+- [ ] **Step 2: (`implementer`) Implement `CentersHubFilterClient.tsx`, `/centers`, and `/centers/[id]`; run `npm run check` and commit:**
+```bash
+git add src/components/ksg/CentersHubFilterClient.tsx src/app/centers/
+git commit -m "feat(pages): implement Centers directory and per-city campus detail pages"
+```
+
+---
+
+### Task 12 (Slice S7b): UPSC Hub (`/upsc-hub`, `/upsc-hub/[topic]`) & Current Affairs (`/current-affairs`, `/current-affairs/current-connect`)
+
+**Files:**
+- Create: `src/app/upsc-hub/page.tsx`
+- Create: `src/app/upsc-hub/[topic]/page.tsx` (`dynamicParams = false`, `generateStaticParams` for `notification`, `syllabus`, `prelims`, `mains`, `interviews`, `pyqs`, `book-list`)
+- Create: `src/app/current-affairs/page.tsx`
+- Create: `src/app/current-affairs/current-connect/page.tsx`
+
+- [ ] **Step 1: (`implementer`) Implement all 4 route files using `getExamResources()`, `getLatestCurrentAffairs()`, `LanguageToggle`, `AccordionGroup`, and `CentersHubFilterClient`; verify `src/lib/ksg/centers-hub.test.ts` + `npm run check` pass and commit:**
+```bash
+git add src/app/upsc-hub/ src/app/current-affairs/ src/lib/ksg/centers-hub.test.ts
+git commit -m "feat(pages): implement UPSC Hub topics, Current Affairs, and Current Connect"
+```
+
+---
+
+### Task 13 (Slice S8a): About Subpages (`/about/dr-khan`, `/about/media-coverage`) & Blog (`/blog`, `/blog/[category]`)
+
+**Files:**
+- Create: `src/lib/ksg/data/editorial.ts` (Zod-validated Dr. Khan biography/media features + Blog articles across `ias-preparation`, `upsc-prelims`, `upsc-interview`, `dr-khan`)
+- Create: `src/app/about/dr-khan/page.tsx` (uses `/images/site/dr-khan-in.jpg`)
+- Create: `src/app/about/media-coverage/page.tsx` (uses `/images/site/media.png`)
+- Create: `src/app/blog/page.tsx`
+- Create: `src/app/blog/[category]/page.tsx` (`dynamicParams = false`, `generateStaticParams`)
+- Test: `src/lib/ksg/editorial-routes.test.ts`
+
+- [ ] **Step 1: (`test-writer`) Create `src/lib/ksg/editorial-routes.test.ts` and confirm RED.**
+- [ ] **Step 2: (`implementer`) Implement `editorial.ts` and all 4 routes; run `npm run check` and commit:**
+```bash
+git add src/lib/ksg/data/editorial.ts src/app/about/dr-khan/ src/app/about/media-coverage/ src/app/blog/ src/lib/ksg/editorial-routes.test.ts
+git commit -m "feat(pages): implement Dr. Khan, Media Coverage, and Blog category pages"
+```
+
+---
+
+### Task 14 (Slice S8b): Admissions (`/admissions`, `/admissions/fee-structure`, `/admissions/pay-fees`) & Contact (`/contact`)
 
 **Files:**
 - Create: `src/app/admissions/page.tsx`
+- Create: `src/app/admissions/fee-structure/page.tsx`
+- Create: `src/app/admissions/pay-fees/page.tsx`
 - Create: `src/app/contact/page.tsx`
-- Delete: `src/app/setup/page.tsx`, `src/app/interview/page.tsx`, `src/app/feedback/page.tsx`
-- Modify: `e2e/smoke.spec.ts`
+- Test: `src/lib/ksg/admissions-contact.test.ts`
 
-- [ ] **Step 1: (`test-writer`) Update `e2e/smoke.spec.ts` for all 11 KSG routes + interactive flows**
-
-```ts
-import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
-
-const ALL_ROUTES = [
-  "/",
-  "/about",
-  "/courses",
-  "/courses/gs-foundation",
-  "/admissions",
-  "/upsc-hub",
-  "/current-affairs",
-  "/centers",
-  "/results",
-  "/test-series",
-  "/contact",
-];
-
-test.describe("KSG India 11-page smoke, a11y, and enquiry flows", () => {
-  for (const route of ALL_ROUTES) {
-    test(`${route} renders cleanly at desktop and mobile without axe violations`, async ({ page }) => {
-      await page.setViewportSize({ width: 1280, height: 800 });
-      await page.goto(route);
-      await expect(page.locator("h1")).toHaveCount(1);
-      const desktopAxe = await new AxeBuilder({ page }).analyze();
-      expect(desktopAxe.violations).toEqual([]);
-
-      await page.setViewportSize({ width: 390, height: 844 });
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-      expect(overflow).toBe(false);
-    });
-  }
-
-  test("counseling form shows inline validation errors and succeeds on valid input", async ({ page }) => {
-    await page.goto("/contact");
-    await page.getByRole("button", { name: "Book Free Counseling" }).click();
-    await expect(page.getByRole("status")).toContainText("validation");
-
-    await page.getByLabel("Full Name *").fill("Meera Joshi");
-    await page.getByLabel("Mobile Number (10 digits) *").fill("9876543210");
-    await page.getByLabel("Email Address *").fill("meera@example.com");
-    await page.getByRole("button", { name: "Book Free Counseling" }).click();
-    await expect(page.getByRole("status")).toContainText("KSG-CNS-");
-  });
-});
-```
-
-- [ ] **Step 2: (`implementer`) Implement `/admissions` & `/contact` pages and remove starter route pages**
-
-- `src/app/admissions/page.tsx`: Fee matrix across all 5 courses, scholarship/installment policy accordion, and `<EnquiryForm endpoint="/api/admission" mode="admission" ... />`.
-- `src/app/contact/page.tsx`: `<EnquiryForm endpoint="/api/counseling" mode="counseling" ... />`, central helpline `9654376543`, and campus directory summary linking to `/centers`.
-- Delete `src/app/setup/page.tsx`, `src/app/interview/page.tsx`, `src/app/feedback/page.tsx` (removing empty directories).
-
-- [ ] **Step 3: Run full check, build, and e2e suite**
-
-Run: `npm run check && npm run build && npm run test:e2e`
-Expected: All unit/route tests pass, Next.js build succeeds for all 11 routes, and all Playwright + axe checks pass.
-
-- [ ] **Step 4: Commit Slice S8**
-
+- [ ] **Step 1: (`test-writer`) Create `src/lib/ksg/admissions-contact.test.ts` and confirm RED.**
+- [ ] **Step 2: (`implementer`) Implement all 4 routes using `<EnquiryForm>` (`/api/admission` and `/api/counseling`), complete 6-program fee matrix, NEFT/UPI & Razorpay portal guidance, and central helpline `9654376543`; run `npm run check` and commit:**
 ```bash
-git add -A src/app/ e2e/smoke.spec.ts
-git commit -m "feat(pages): implement Admissions, Contact, and retire starter routes"
+git add src/app/admissions/ src/app/contact/ src/lib/ksg/admissions-contact.test.ts
+git commit -m "feat(pages): implement Admissions, Fee Structure, Pay Fees, and Contact pages"
 ```
 
 ---
 
-### Task 11: Final Multi-Agent Quality Gates & Documentation Sync
+### Task 15 (Slices S9a & S9b): Official Footer Institutional & Resource Pages
+
+**Slice S9a Files:**
+- Create: `src/lib/ksg/data/footer-pages.ts` (Zod-validated content for all 8 footer routes)
+- Create: `src/components/ksg/EditorialPageView.tsx` (shared accessible Server Component renderer with optional `next/image`, key highlights, FAQ accordion, and counseling CTA)
+- Create: `src/app/pt-shala/page.tsx`, `src/app/mains-2025/page.tsx`, `src/app/pyqs-with-dr-a-r-khan/page.tsx`
+
+**Slice S9b Files:**
+- Create: `src/app/career/page.tsx`, `src/app/prayas-ksg-mppsc/page.tsx` (uses `/images/courses/prayas_sq.jpg`), `src/app/reviews/page.tsx`, `src/app/cbop/page.tsx`, `src/app/terms/page.tsx`
+- Test: `src/lib/ksg/footer-pages.test.ts`
+
+- [ ] **Step 1: (`test-writer`) Create `src/lib/ksg/footer-pages.test.ts` asserting all 8 footer routes render single `<h1>` and non-empty domain sections; confirm RED.**
+- [ ] **Step 2: (`implementer` S9a) Implement `footer-pages.ts`, `EditorialPageView.tsx`, `/pt-shala`, `/mains-2025`, `/pyqs-with-dr-a-r-khan`; run `npm run check` and commit.**
+- [ ] **Step 3: (`implementer` S9b) Implement `/career`, `/prayas-ksg-mppsc`, `/reviews`, `/cbop`, `/terms`; run `npm run check` and commit.**
+
+---
+
+### Task 16 (Slice S10): Starter Route Cleanup & Full Playwright + Axe E2E Gate
+
+**Files:**
+- Delete: `src/app/setup/page.tsx`, `src/app/interview/page.tsx`, `src/app/feedback/page.tsx`
+- Modify: `e2e/smoke.spec.ts`
+
+- [ ] **Step 1: (`test-writer`) Update `e2e/smoke.spec.ts` to test every header menu & footer route, verify `/images/site/logo.png` + favicon + page images load (`naturalWidth > 0`), desktop (`1280x800`) + mobile (`390x844`) zero overflow, zero axe-core violations, and counseling/admission form validation & submission.**
+- [ ] **Step 2: (`implementer`) Delete starter UI routes (`setup`, `interview`, `feedback`), run `npm run check && npm run build && npm run test:e2e`, and commit:**
+```bash
+git add -A src/app/ e2e/smoke.spec.ts
+git commit -m "feat(cleanup): retire starter scaffold routes and verify full KSG route suite"
+```
+
+---
+
+### Task 17: Final Multi-Agent Quality Gates & Documentation Sync
 
 - [ ] **Step 1: Parallel `reviewer` + `security-auditor` on full branch diff (`25beeb3...HEAD`)**
 
@@ -2409,7 +2426,7 @@ Fix any **Blockers** via `implementer` (max 2 loops), re-running `npm run check`
 
 - [ ] **Step 2: Run `ui-verifier`, Vercel build verification, and `npm run eval`**
 
-`ui-verifier` executes `npm run build` (confirming static pre-rendering for all 11 routes including `/courses/[slug]` + stateless `/api/counseling` & `/api/admission` functions with zero database or env vars required) + `npm run test:e2e`, captures desktop (`1280x800`) and mobile (`390x844`) screenshots under `test-results/`, and confirms zero axe violations and zero horizontal overflow. Run `npm run eval` and verify `4/4` golden cases pass.
+`ui-verifier` executes `npm run build` (confirming static pre-rendering for all header/footer routes & `[slug]`/`[id]`/`[topic]`/`[category]` paths + stateless `/api/counseling` & `/api/admission` functions with zero database or env vars required) + `npm run test:e2e`, captures desktop (`1280x800`) and mobile (`390x844`) screenshots under `test-results/`, and confirms zero axe violations and zero horizontal overflow. Run `npm run eval` and verify `4/4` golden cases pass.
 
 - [ ] **Step 3: Run `docs-keeper` and commit**
 
