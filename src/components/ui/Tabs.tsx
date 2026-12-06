@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 export interface TabItem {
   id: string;
@@ -9,15 +9,31 @@ export interface TabItem {
 }
 
 export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
+  const baseId = useId();
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   function onKeyDown(e: KeyboardEvent<HTMLButtonElement>, index: number) {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    if (items.length === 0) return;
+
+    let nextIndex: number | null = null;
+    if (e.key === "ArrowRight") {
+      nextIndex = (index + 1) % items.length;
+    } else if (e.key === "ArrowLeft") {
+      nextIndex = (index - 1 + items.length) % items.length;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = items.length - 1;
+    }
+
+    if (nextIndex === null) return;
     e.preventDefault();
-    const nextIndex =
-      e.key === "ArrowRight" ? (index + 1) % items.length : (index - 1 + items.length) % items.length;
     const nextItem = items[nextIndex];
-    if (nextItem) setActiveId(nextItem.id);
+    if (nextItem) {
+      setActiveId(nextItem.id);
+      tabRefs.current[nextItem.id]?.focus();
+    }
   }
 
   return (
@@ -28,11 +44,14 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
           return (
             <button
               key={item.id}
+              ref={(el) => {
+                tabRefs.current[item.id] = el;
+              }}
               type="button"
               role="tab"
-              id={`tab-${item.id}`}
+              id={`tab-${baseId}-${item.id}`}
               aria-selected={selected}
-              aria-controls={`panel-${item.id}`}
+              aria-controls={`panel-${baseId}-${item.id}`}
               tabIndex={selected ? 0 : -1}
               className="tab-btn"
               onClick={() => setActiveId(item.id)}
@@ -49,8 +68,8 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
           <div
             key={item.id}
             role="tabpanel"
-            id={`panel-${item.id}`}
-            aria-labelledby={`tab-${item.id}`}
+            id={`panel-${baseId}-${item.id}`}
+            aria-labelledby={`tab-${baseId}-${item.id}`}
             hidden={!selected}
           >
             {selected ? item.content : null}

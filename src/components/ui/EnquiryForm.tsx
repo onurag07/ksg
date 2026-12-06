@@ -2,11 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 
-interface OptionItem {
-  slug?: string;
-  id?: string;
-  title?: string;
-  label?: string;
+export interface CourseOption {
+  slug: string;
+  title: string;
+}
+
+export interface CenterOption {
+  id: string;
+  label: string;
 }
 
 export function EnquiryForm({
@@ -17,8 +20,8 @@ export function EnquiryForm({
 }: {
   endpoint: "/api/counseling" | "/api/admission";
   mode: "counseling" | "admission";
-  courseOptions: OptionItem[];
-  centerOptions: OptionItem[];
+  courseOptions: CourseOption[];
+  centerOptions: CenterOption[];
 }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -212,10 +215,17 @@ export function EnquiryForm({
           name="message"
           rows={3}
           className="form-input"
+          aria-invalid={Boolean(fieldErrors.message)}
+          aria-describedby={fieldErrors.message ? `${mode}-message-err` : undefined}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Optional background, optional subject, or scholarship enquiry"
         />
+        {fieldErrors.message && (
+          <span id={`${mode}-message-err`} className="form-error">
+            {fieldErrors.message}
+          </span>
+        )}
       </div>
 
       {status.kind !== "idle" && (
