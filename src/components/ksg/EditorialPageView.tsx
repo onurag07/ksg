@@ -159,6 +159,7 @@ export function EditorialPageView({
                           display: "block",
                         }}
                         priority
+                        unoptimized
                       />
                     </div>
                   ) : (
@@ -171,6 +172,7 @@ export function EditorialPageView({
                         sizes="128px"
                         className="course-detail-thumb"
                         priority
+                        unoptimized
                       />
                       <div className="stack-sm" style={{ flex: "1 1 140px", minWidth: 0, gap: 4 }}>
                         {data.asideEyebrow && (
